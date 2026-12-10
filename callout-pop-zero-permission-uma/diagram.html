@@ -1,0 +1,173 @@
+<!-- Diagram for the UMA lab, "Auth-Callout: BFF-Initiated SPA Login, PoP Zero Permission (UMA)".
+     Copied verbatim from lab 5's drawing (nats-nkey-demo-priv's callout-pop-zero-permission-gateway.html,
+     via nats-animation-spa-pop-auth-callout) with every element id's "-callout-pop-zero-permission" suffix
+     renamed to "-callout-pop-zero-permission-uma". Nothing else has changed yet: this is the starting point
+     for the UMA-specific additions (the permission ticket, the exchange for an RPT, the sealed RPT tag), not
+     a finished diagram. The structure is the markup contract: renderers/anime-svg/markup-contract.md. -->
+<div class="diagram" id="diagram-callout-pop-zero-permission-uma">
+  <svg viewBox="0 0 980 450" role="img" aria-label="Diagram copied from lab 5 (Auth-Callout: BFF-Initiated SPA Login, PoP Zero Permission), to be customized for UMA permission tickets.">
+    <!-- Coordinates here are all shifted +70 in y versus a naive layout,
+         and the viewBox is zero-based rather than "0 -70 920 450" —
+         anime.js v3's path() helper (see showLine/sendBead in
+         callout-pop-zero-permission-gateway.js) miscomputes points by exactly the viewBox's
+         min-y when it's negative, offsetting every animated crawler.
+         Verified directly: a zero-based viewBox does not have this bug. -->
+    <!-- Private network boundary around auth-callout and the signing
+         service specifically: both hold real signing-key material and their
+         own header comments say outright they must never be reachable from
+         outside this compose network (unlike logging-clients, which also
+         has no published port but isn't part of this particular trust
+         story). Drawn first so it paints behind the two boxes it encloses,
+         dashed rather than solid to read as a zone rather than a component,
+         and not part of the animated sequence — it's a static fact about
+         the topology, not something that "becomes" true partway through the
+         diagram. -->
+    <rect id="dg-zone-privatenet-callout-pop-zero-permission-uma" class="diagram-zone" x="294" y="1" width="242" height="206" rx="10"></rect>
+    <text class="diagram-zone-label" x="302" y="14">Private network</text>
+
+    <!-- A WATERMARK's zone (core/descriptor.md §3.3): a plain rect with no members, in the one genuinely
+         free corner of this canvas — top-right, clear of every box and of the private-network zone.
+         Not top-left or bottom-left: the event log is a bottom-anchored HTML overlay (shared.css
+         .diagram-log), so anything meant to stay visible avoids the bottom of the canvas.
+         diagram-watermark-box (alongside diagram-zone): a solid outline, not the dashed pattern a real
+         zone uses — it's an attribution box, not a trust boundary. Width sized for its two lines of text
+         (the credit line plus an author name); right edge held at 965 to stay clear of the canvas edge. -->
+    <rect id="dg-zone-credits-callout-pop-zero-permission-uma" class="diagram-zone diagram-watermark-box" x="625" y="6" width="340" height="24" rx="4"></rect>
+    <rect id="dg-box-keycloak-callout-pop-zero-permission-uma" class="diagram-box" x="25" y="65" width="150" height="60" rx="8"></rect>
+    <text class="diagram-label" x="100" y="99" text-anchor="middle">Keycloak</text>
+
+    <g id="dg-init-containers-callout-pop-zero-permission-uma">
+      <rect class="diagram-box" x="25" y="140" width="180" height="204" rx="8"></rect>
+      <text class="diagram-label" x="115" y="158" text-anchor="middle">Init Containers</text>
+
+      <rect class="diagram-keystore" x="45" y="168" width="140" height="30" rx="5"></rect>
+      <text class="diagram-sublabel" x="115" y="183" text-anchor="middle" dominant-baseline="central">init-operator</text>
+
+      <rect class="diagram-keystore" x="45" y="206" width="140" height="128" rx="5"></rect>
+      <text class="diagram-sublabel" x="115" y="221" text-anchor="middle" dominant-baseline="central">init-users</text>
+    </g>
+
+    <g id="dg-vol-opjwt-callout-pop-zero-permission-uma">
+      <rect class="diagram-volume" x="160" y="172" width="90" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="183" text-anchor="middle" dominant-baseline="central">operator jwt</text>
+    </g>
+    <g id="dg-vol-creds-callout-pop-zero-permission-uma">
+      <rect class="diagram-volume" x="139" y="270" width="132" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="281" text-anchor="middle" dominant-baseline="central">scoped-zero-perm-signing</text>
+    </g>
+    <g id="dg-vol-creds2-callout-pop-zero-permission-uma">
+      <rect class="diagram-volume" x="161" y="308" width="88" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="319" text-anchor="middle" dominant-baseline="central">nats-user-creds</text>
+    </g>
+    <!-- The AUTH account's signing key pair, one volume each, in adjacent rows, touching (sharing an edge), because they are one pair. The icons
+         (the descriptor's volume `icons`) are the private and public halves in the same color, and the interpreter
+         draws them at the left end of each box and centers the label in what is left. The private key docks tucked
+         under auth-callout's left edge and the public key at the broker, below the operator jwt. -->
+    <g id="dg-vol-authkey-callout-pop-zero-permission-uma">
+      <rect class="diagram-volume" x="135" y="210" width="140" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="221" text-anchor="middle" dominant-baseline="central">AUTH account signing key</text>
+    </g>
+    <g id="dg-vol-authpubkey-callout-pop-zero-permission-uma">
+      <rect class="diagram-volume" x="135" y="232" width="140" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="243" text-anchor="middle" dominant-baseline="central">AUTH account signing JWT</text>
+    </g>
+
+    <!-- After the volumes, not before, so the box paints over the docked
+         AUTH-account-signing-key volume's right edge ("tucked under"). -->
+    <rect id="dg-box-authcallout-callout-pop-zero-permission-uma" class="diagram-box" x="310" y="27" width="140" height="60" rx="8"></rect>
+    <text class="diagram-label" x="380" y="61" text-anchor="middle">auth-callout</text>
+
+    <!-- The signing service sits midway between auth-callout (above) and spa-server
+         (below): both are 57-58px away. Two label lines because the name is long.
+         Drawn after the volumes, not before, so it paints over the docked
+         scoped-zero-perm-signing volume's right edge (the volume is tucked under it). -->
+    <rect id="dg-box-signingservice-callout-pop-zero-permission-uma" class="diagram-box" x="330" y="132" width="190" height="60" rx="8"></rect>
+    <text class="diagram-label" x="425" y="158" text-anchor="middle">dpop-zero-permission-</text>
+    <text class="diagram-label" x="425" y="174" text-anchor="middle">user-signing-service</text>
+
+    <rect id="dg-box-broker-callout-pop-zero-permission-uma" class="diagram-box" x="676" y="45" width="150" height="60" rx="8"></rect>
+    <text class="diagram-label" x="751" y="79" text-anchor="middle">NATS Broker</text>
+
+    <rect id="dg-box-spa-callout-pop-zero-permission-uma" class="diagram-box" x="420" y="250" width="150" height="60" rx="8"></rect>
+    <text class="diagram-label" x="495" y="284" text-anchor="middle">spa-server</text>
+
+    <g id="dg-node-browser-callout-pop-zero-permission-uma" tabindex="0" role="button" aria-label="Send a message from the browser to the NATS broker">
+      <rect class="diagram-box" x="600" y="355" width="150" height="60" rx="8"></rect>
+      <text class="diagram-label" x="675" y="382" text-anchor="middle">Web Browser</text>
+      <text class="diagram-hint" x="675" y="399" text-anchor="middle">Click to request login form</text>
+    </g>
+
+    <rect id="dg-box-loggingclients-callout-pop-zero-permission-uma" class="diagram-box" x="790" y="185" width="150" height="60" rx="8"></rect>
+    <text class="diagram-label" x="865" y="219" text-anchor="middle">logging-clients</text>
+
+    <!-- spa-server has no NATS connection in this lab (it only helps
+         with authentication). The line stays perfectly vertical at x=740,
+         which is neither box's own center: the broker's is 751 and the
+         browser's 675. The broker sits right of the browser so the AUTH account
+         signing JWT volume that docks at its left edge clears the private network
+         box, and the line meets both boxes off-center but inside them. -->
+    <path id="dg-line-callout-pop-zero-permission-uma" class="diagram-line" d="M740,105 L740,355"></path>
+    <!-- Hidden until the browser's first click (see initDiagram in
+         callout-pop-zero-permission-gateway.js) — not shown just because the rest of the
+         diagram is ready. Endpoint is close to the Web Browser box's
+         top-left corner rather than centered on its top edge — at ~49deg
+         from horizontal, the old endpoint (649,355) put this line's own
+         angle close enough to the authChallenge icon's 45deg X-strokes
+         that the X was hard to read as a cross rather than a continuation
+         of the line; ~67deg reads clearly as an X again. Now ~42deg: the
+         spa-server end sits near that box's bottom-right corner (10px in,
+         same inset as this end) to keep the line short and steep. No X-shaped
+         crawler travels this channel in lab 5, so that constraint no longer
+         applies here. -->
+    <path id="dg-line-browser-callout-pop-zero-permission-uma" class="diagram-line" d="M560,310 L610,355"></path>
+    <!-- broker <-> auth-callout: the $SYS.REQ.USER.AUTH delegation. Hidden until
+         the browser's CONNECT reaches the broker; runs just above the docked
+         operator-jwt volume. -->
+    <path id="dg-line-authcallout-callout-pop-zero-permission-uma" class="diagram-line" d="M676,55 L450,57"></path>
+    <!-- spa-server <-> dpop-zero-permission-user-signing-service: hidden until the
+         Initiate Session request reaches spa-server. -->
+    <!-- The only mutually-authenticated connection in this diagram (see
+         init-certs/init-certs.sh and both services' TLS_CLIENT_CA_FILE /
+         TLS_ALLOWED_CLIENT_CN env vars): spa-server presents a client
+         certificate the signing service verifies, on top of the signing
+         service's own server certificate spa-server verifies — recolored
+         and labeled statically (not part of the animated sequence) to flag
+         that, distinct from every other plain-black line here. -->
+    <path id="dg-line-signingservice-callout-pop-zero-permission-uma" class="diagram-line diagram-line-mtls" d="M495,250 L495,192"></path>
+    <text id="dg-line-signingservice-label-callout-pop-zero-permission-uma" class="diagram-line-label" x="502" y="221" dominant-baseline="central">mTLS</text>
+    <path id="dg-line-loggingclient-callout-pop-zero-permission-uma" class="diagram-line" d="M786,105 L846,185"></path>
+    <!-- An S-curve rather than a straight elbow: it leaves the Web Browser
+         box horizontally and arrives at Keycloak's bottom edge, the same
+         path labs 2 and 3 use. Each control point's x is
+         close to its own anchor (short handle) rather than near the curve's
+         midpoint — that's what gives the two corners their tight, sharp
+         feel; a control point far from its anchor (near the shared
+         midpoint) produces a long, soft, gradually-turning sweep instead.
+         The resulting diagonal run through the middle still passes well
+         clear of both the event log (bottom-left) and the auth-callout
+         box. -->
+    <path id="dg-line-keycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M600,385 C470,385 200,300 140,125"></path>
+
+    <!-- spa-server <-> Keycloak (ch6): the server-side code exchange at /auth/callback (Lab 2's
+         callout-gateway.html has the same channel). Straight, not curved like the browser-Keycloak
+         line above — it cuts across the private-network zone, which is an accepted violation of the
+         usual no-crossing rule here, not an oversight. Lands low on Keycloak's right edge, close to
+         the bottom-right corner (the straight part of that edge runs y 73-117, given the box's own
+         rx=8) — pulled down from its earlier (175,95) so it no longer crosses the signing-service line
+         below, per the user. -->
+    <path id="dg-line-spakeycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M420,270 L175,116"></path>
+
+    <!-- signing-service <-> Keycloak (ch9, UMA addition): the Protection API conversation
+         (oidc-auth-callout's umaticket.Client, called from the signing service — see
+         diagram.animation.js). Straight, from the signing-service box's left edge to Keycloak's
+         right edge, high up (near y=80, well above the spa-Keycloak line's (175,116)) so the two no
+         longer cross each other: it passes under the auth-callout box and crosses the private-network
+         zone edge once, a member (signing-service) to non-member (keycloak) crossing, which
+         core/ontology.md's zone rules permit. -->
+    <path id="dg-line-signingkeycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M330,162 L175,80"></path>
+  </svg>
+  <div class="diagram-log" id="diagram-callout-pop-zero-permission-uma-log"></div>
+  <div class="diagram-footer">
+    <button class="diagram-replay" type="button" id="diagram-callout-pop-zero-permission-uma-replay">&#9654; Replay</button>
+  </div>
+</div>

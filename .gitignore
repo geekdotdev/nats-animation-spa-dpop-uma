@@ -1,0 +1,3 @@
+node_modules
+# export/ and export.sh are deliberately NOT ignored: exports are derived from the diagrams, but they are what
+# gets published, and their history shows what changed.
