@@ -79,3 +79,17 @@ in the skill, describe the UMA additions (the permission ticket, the exchange fo
 Party Token, the sealed RPT tag `oidc-auth-callout/umamapper` reads) in the ontology's terms, tag
 each changed or new sequence `adapted` or `metaphor` with a citation, and re-run `./test.sh`
 before previewing again.
+
+## Why the JWT carries the RPT, not the raw permission ticket
+
+The descriptor seals the *exchanged* RPT into the zero-permission JWT (`zpJwtWithRpt`), not the
+unredeemed ticket minted a step earlier — not an arbitrary choice, and worth keeping in mind if this
+flow is ever redesigned. A ticket is inert until exchanged: minting it decides nothing, Keycloak's
+policy engine only runs at the exchange step. Sealing the ticket instead and redeeming it later, at
+NATS CONNECT time, would mean auth-callout — which today verifies everything locally against cached
+JWKS, with no Keycloak dependency at connect time — would need a live, synchronous call to Keycloak
+on every connection, and would risk the ticket expiring in the gap before the browser gets around to
+reconnecting (tickets are short-lived; the RPT's own lifetime already matches the JWT's). The signing
+service redeems the ticket immediately, in the same request that minted it, so only the
+already-evaluated RPT ever travels in the JWT. Full writeup: `nats-nkey-demo-priv/UMA-PERMISSION-
+TICKETS.md`, "Why the sealed tag carries the RPT, not the raw permission ticket".
