@@ -2,10 +2,11 @@
      Started as a verbatim copy of lab 5's drawing (nats-nkey-demo-priv's
      callout-pop-zero-permission-gateway.html, via nats-animation-spa-pop-auth-callout), then extended with
      the UMA-specific flow: the signing-service<->Keycloak line (ch9) and the brown Protection-API/ticket/RPT
-     crawlers it carries (see diagram.animation.js). The structure is the markup contract:
+     crawlers it carries, and auth-callout's own direct line to Keycloak (ch10) for the live introspection
+     call it makes at CONNECT time (see diagram.animation.js). The structure is the markup contract:
      renderers/anime-svg/markup-contract.md. -->
 <div class="diagram" id="diagram-callout-pop-zero-permission-uma">
-  <svg viewBox="0 0 980 450" role="img" aria-label="Diagram of the BFF-Initiated SPA Login, PoP Zero Permission (UMA) lab: Keycloak, the zero-permission signing service, auth-callout, spa-server and the NATS broker, including the signing service's own Protection API round trip to Keycloak for the permission ticket and Requesting Party Token.">
+  <svg viewBox="0 0 980 450" role="img" aria-label="Diagram of the BFF-Initiated SPA Login, PoP Zero Permission (UMA) lab: Keycloak, the zero-permission signing service, auth-callout, spa-server and the NATS broker, including the signing service's own Protection API round trip to Keycloak for the permission ticket and Requesting Party Token, and auth-callout's own live introspection call back to Keycloak to resolve that RPT at NATS connect time.">
     <!-- Coordinates here are all shifted +70 in y versus a naive layout,
          and the viewBox is zero-based rather than "0 -70 920 450" —
          anime.js v3's path() helper (see showLine/sendBead in
@@ -33,24 +34,43 @@
          zone uses — it's an attribution box, not a trust boundary. Width sized for its two lines of text
          (the credit line plus an author name); right edge held at 965 to stay clear of the canvas edge. -->
     <rect id="dg-zone-credits-callout-pop-zero-permission-uma" class="diagram-zone diagram-watermark-box" x="625" y="6" width="340" height="24" rx="4"></rect>
-    <rect id="dg-box-keycloak-callout-pop-zero-permission-uma" class="diagram-box" x="25" y="65" width="150" height="60" rx="8"></rect>
-    <text class="diagram-label" x="100" y="99" text-anchor="middle">Keycloak</text>
+    <!-- Keycloak and Init Containers both sit 12px lower than lab 5's own layout (UMA addition):
+         auth-callout now has a direct line to Keycloak's right edge too (ch10, below), joining the
+         existing signing-keycloak line (ch9) and spa-keycloak line (ch6) there — three endpoints
+         need to fit this edge's straight (non-rounded) portion with daylight between them, so the
+         box moved down slightly rather than squeezing a third point into the original space. -->
+    <rect id="dg-box-keycloak-callout-pop-zero-permission-uma" class="diagram-box" x="25" y="77" width="150" height="60" rx="8"></rect>
+    <text class="diagram-label" x="100" y="111" text-anchor="middle">Keycloak</text>
 
     <g id="dg-init-containers-callout-pop-zero-permission-uma">
-      <rect class="diagram-box" x="25" y="140" width="180" height="204" rx="8"></rect>
-      <text class="diagram-label" x="115" y="158" text-anchor="middle">Init Containers</text>
+      <rect class="diagram-box" x="25" y="152" width="180" height="204" rx="8"></rect>
+      <text class="diagram-label" x="115" y="170" text-anchor="middle">Init Containers</text>
 
-      <rect class="diagram-keystore" x="45" y="168" width="140" height="30" rx="5"></rect>
-      <text class="diagram-sublabel" x="115" y="183" text-anchor="middle" dominant-baseline="central">init-operator</text>
+      <rect class="diagram-keystore" x="45" y="180" width="140" height="30" rx="5"></rect>
+      <text class="diagram-sublabel" x="115" y="195" text-anchor="middle" dominant-baseline="central">init-operator</text>
 
-      <rect class="diagram-keystore" x="45" y="206" width="140" height="128" rx="5"></rect>
-      <text class="diagram-sublabel" x="115" y="221" text-anchor="middle" dominant-baseline="central">init-users</text>
+      <rect class="diagram-keystore" x="45" y="218" width="140" height="128" rx="5"></rect>
+      <text class="diagram-sublabel" x="115" y="233" text-anchor="middle" dominant-baseline="central">init-users</text>
     </g>
 
     <g id="dg-vol-opjwt-callout-pop-zero-permission-uma">
       <rect class="diagram-volume" x="160" y="172" width="90" height="22" rx="4"></rect>
       <text class="diagram-volume-label" x="205" y="183" text-anchor="middle" dominant-baseline="central">operator jwt</text>
     </g>
+    <!-- spa-server <-> Keycloak (ch6): the server-side code exchange at /auth/callback (Lab 2's
+         callout-gateway.html has the same channel). Straight, not curved like the browser-Keycloak
+         line above — it cuts across the private-network zone, which is an accepted violation of the
+         usual no-crossing rule here, not an oversight. Lands low on Keycloak's right edge, close to
+         the bottom-right corner (the straight part of that edge now runs y 85-129, given the box's
+         own rx=8 and its UMA-addition y shift above) — the lowest of the three lines that now land
+         on this edge (ch6, ch9, ch10), in the same top-to-bottom order as the boxes they come from.
+         Declared here, before the scoped-zero-perm-signing volume immediately below, rather than
+         with the diagram's other lines near the end of the file: its straight run from Keycloak to
+         spa-server passes right through where that volume docks (final rect y151-173, x208-340), and
+         the user wants the line to paint underneath the docked volume there, not over it — document
+         order is paint order in SVG, so it has to be declared first. It crosses no other docked
+         volume or box along its length. -->
+    <path id="dg-line-spakeycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M420,270 L175,122"></path>
     <g id="dg-vol-creds-callout-pop-zero-permission-uma">
       <rect class="diagram-volume" x="139" y="270" width="132" height="22" rx="4"></rect>
       <text class="diagram-volume-label" x="205" y="281" text-anchor="middle" dominant-baseline="central">scoped-zero-perm-signing</text>
@@ -62,14 +82,18 @@
     <!-- The AUTH account's signing key pair, one volume each, in adjacent rows, touching (sharing an edge), because they are one pair. The icons
          (the descriptor's volume `icons`) are the private and public halves in the same color, and the interpreter
          draws them at the left end of each box and centers the label in what is left. The private key docks tucked
-         under auth-callout's left edge and the public key at the broker, below the operator jwt. -->
+         under auth-callout's left edge and the public key at the broker, below the operator jwt.
+         Both rows sit 10px lower than their first UMA-addition position: the auth-callout-keycloak
+         line (ch10) is now horizontal at y82 (below), clear of the private key's docked rect either
+         way, so there's no longer a reason to hold these up near auth-callout's top edge — moved
+         back down slightly, per the user, toward their original lab 5 position. -->
     <g id="dg-vol-authkey-callout-pop-zero-permission-uma">
-      <rect class="diagram-volume" x="135" y="210" width="140" height="22" rx="4"></rect>
-      <text class="diagram-volume-label" x="205" y="221" text-anchor="middle" dominant-baseline="central">AUTH account signing key</text>
+      <rect class="diagram-volume" x="135" y="204" width="140" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="215" text-anchor="middle" dominant-baseline="central">AUTH account signing key</text>
     </g>
     <g id="dg-vol-authpubkey-callout-pop-zero-permission-uma">
-      <rect class="diagram-volume" x="135" y="232" width="140" height="22" rx="4"></rect>
-      <text class="diagram-volume-label" x="205" y="243" text-anchor="middle" dominant-baseline="central">AUTH account signing JWT</text>
+      <rect class="diagram-volume" x="135" y="226" width="140" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="237" text-anchor="middle" dominant-baseline="central">AUTH account signing JWT</text>
     </g>
 
     <!-- After the volumes, not before, so the box paints over the docked
@@ -146,25 +170,36 @@
          The resulting diagonal run through the middle still passes well
          clear of both the event log (bottom-left) and the auth-callout
          box. -->
-    <path id="dg-line-keycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M600,385 C470,385 200,300 140,125"></path>
-
-    <!-- spa-server <-> Keycloak (ch6): the server-side code exchange at /auth/callback (Lab 2's
-         callout-gateway.html has the same channel). Straight, not curved like the browser-Keycloak
-         line above — it cuts across the private-network zone, which is an accepted violation of the
-         usual no-crossing rule here, not an oversight. Lands low on Keycloak's right edge, close to
-         the bottom-right corner (the straight part of that edge runs y 73-117, given the box's own
-         rx=8) — pulled down from its earlier (175,95) so it no longer crosses the signing-service line
-         below, per the user. -->
-    <path id="dg-line-spakeycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M420,270 L175,116"></path>
+    <path id="dg-line-keycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M600,385 C470,385 200,300 140,137"></path>
 
     <!-- signing-service <-> Keycloak (ch9, UMA addition): the Protection API conversation
          (oidc-auth-callout's umaticket.Client, called from the signing service — see
          diagram.animation.js). Straight, from the signing-service box's left edge to Keycloak's
-         right edge, high up (near y=80, well above the spa-Keycloak line's (175,116)) so the two no
-         longer cross each other: it passes under the auth-callout box and crosses the private-network
-         zone edge once, a member (signing-service) to non-member (keycloak) crossing, which
-         core/ontology.md's zone rules permit. -->
-    <path id="dg-line-signingkeycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M330,162 L175,80"></path>
+         right edge, between the auth-callout-keycloak line above it and the spa-Keycloak line below
+         it (same top-to-bottom order as their source boxes) so none of the three cross: it passes
+         under the auth-callout box and crosses the private-network zone edge once, a member
+         (signing-service) to non-member (keycloak) crossing, which core/ontology.md's zone rules
+         permit. Its signing-service-side touch point sits at y145, not centered on the box's left
+         edge (y132-192): the docked scoped-zero-perm-signing volume's final rect lands at y151-173
+         right there (its own offset), and the touch point was moved up, per the user, to clear it
+         rather than land inside it. -->
+    <path id="dg-line-signingkeycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M330,145 L175,107"></path>
+
+    <!-- auth-callout <-> Keycloak (ch10, UMA addition): the live Protection API introspection call
+         auth-callout itself makes at CONNECT time for an account configured for UMA "introspect"
+         (oidc-auth-callout's umaintrospectmapper.Mapper, calling umaticket.IntrospectRPT — see
+         diagram.animation.js). Horizontal, per the user: auth-callout's box (y27-87) and Keycloak's
+         (y77-137) overlap in y by 10px (77-87), and both touch points sit in that overlap — Keycloak's
+         near its own top-right corner, auth-callout's near its own bottom-right corner, each nudged
+         into its box's rounded-corner curve rather than its straight edge, so the two can meet at the
+         same y and the line can run flat. Still the highest of the three lines landing on Keycloak's
+         right edge (ch10, ch9, ch6, top to bottom) since auth-callout is the highest of the three
+         source boxes, and it clears the docked AUTH-account-signing-key volume (its final rect sits at
+         y40-62 here, per its own offset) with plenty of margin either way now. Crosses the
+         private-network zone edge once, a
+         member (auth-callout) to non-member (keycloak) crossing, the same permitted pattern ch9
+         already uses. -->
+    <path id="dg-line-authcalloutkeycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M310,82 L175,82"></path>
   </svg>
   <div class="diagram-log" id="diagram-callout-pop-zero-permission-uma-log"></div>
   <div class="diagram-footer">

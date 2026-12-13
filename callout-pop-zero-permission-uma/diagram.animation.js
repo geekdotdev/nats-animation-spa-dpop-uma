@@ -105,11 +105,21 @@ export default {
     // UMA addition: the signing service's own Protection API conversation with Keycloak — one
     // connection, three round trips (PAT grant, ticket mint, ticket exchange; oidc-auth-callout's
     // umaticket.Client.RequestingPartyToken, called from dpop-zero-permission-user-signing-service's
-    // handleIdentity, as part of the one identity-mint request). auth-callout itself never calls
-    // Keycloak for this: at CONNECT time its umamapper only opens the tag the signing service already
-    // sealed. signing-service is a private-network zone member, keycloak is not — a member/non-member
-    // crossing, permitted once (core/ontology.md, zone rules).
+    // handleIdentity, as part of the one identity-mint request). Minting and sealing the RPT into the
+    // JWT (this channel) is the same regardless of which mapper later reads it — see ch10 below for
+    // the one that actually does, at CONNECT time, for an account configured for it. signing-service
+    // is a private-network zone member, keycloak is not — a member/non-member crossing, permitted
+    // once (core/ontology.md, zone rules).
     { name: 'signing-keycloak', element: 'dg-line-signingkeycloak', a: 'signing-service', b: 'keycloak', duration: 700, visibility: 'hidden' }, // ch9
+    // UMA addition: auth-callout's own, separate Protection API conversation with Keycloak, at NATS
+    // CONNECT time — oidc-auth-callout's umaintrospectmapper.Mapper, calling
+    // umaticket.IntrospectRPT (RFC 7662 token introspection) to resolve the opaque RPT the uma-rpt
+    // tag carries into its actual permissions. This is the account-selected alternative to
+    // umamapper's local, no-network verification (see `authorization-delegation` below): the same
+    // lab can run either, per account, from manifest.json's own uma.type — this diagram depicts an
+    // account configured for "introspect". auth-callout is a private-network zone member, keycloak
+    // is not — the same permitted member/non-member crossing ch9 uses.
+    { name: 'authcallout-keycloak', element: 'dg-line-authcalloutkeycloak', a: 'auth-callout', b: 'keycloak', duration: 700, visibility: 'hidden' }, // ch10
   ],
 
   // Padding is computed from the SVG rectangle against the two member nodes.
@@ -498,11 +508,15 @@ export default {
       ],
     },
     {
-      // Adapted: the authorization response reuses the natsConnectRequest asset.
+      // Adapted: the authorization response reuses the natsConnectRequest asset. Depicts the account
+      // configured for UMA "introspect" (umaintrospectmapper), not "embedded" (umamapper): the same
+      // lab, and the same sealed uma-rpt tag, can be read either way, per account, from
+      // manifest.json's own uma.type — this sequence shows the one that makes a live call to
+      // Keycloak at CONNECT time.
       name: 'authorization-delegation', lane: 'user-session', phase: 'subscribe',
       fidelity: 'adapted',
-      adaptation: 'the authorization response reuses the natsConnectRequest asset (open padlock with key) as a stand-in for the signed authorization response; the RPT-to-permissions step (umamapper.Mapper.Subjects) is auth-callout\'s own local verification and claim extraction, not a network call to Keycloak, so it is shown as a glow on auth-callout rather than a channel crawler — nothing travels the wire for it',
-      source: 'oidc-auth-callout repo, calloutresponder/calloutresponder.go: Respond ($SYS.REQ.USER.AUTH); umamapper/mapper.go (Mapper.Subjects, inside the role mapper\'s Union)',
+      adaptation: 'the authorization response reuses the natsConnectRequest asset (open padlock with key) as a stand-in for the signed authorization response',
+      source: 'oidc-auth-callout repo, calloutresponder/calloutresponder.go: Respond ($SYS.REQ.USER.AUTH); umaintrospectmapper/mapper.go (Mapper.Subjects); umaticket/client.go (IntrospectRPT)',
       rules: [
         { on: { gesture: 'browser' }, do: [
           { hint: { node: 'browser', text: '' } },
@@ -528,7 +542,16 @@ export default {
           ] },
         { on: { arrival: { channel: 'broker-auth-callout', direction: 'forward', asset: 'zpJwtWithRpt' } }, do: [
           { narrate: "auth-callout decrypts the access token with its curve private key, re-verifies it against Keycloak's public signing keys, and maps realm and roles to permissions" },
-          { narrate: "It also opens the uma-rpt tag and verifies the RPT the same way — Keycloak's own, already-evaluated grant — mapping its resource and scope to the extra NATS subject" },
+          { narrate: "It also opens the uma-rpt tag, recovering the opaque RPT, and sends it to Keycloak's Protection API introspection endpoint to resolve what it actually grants" },
+          { reveal: ['authcallout-keycloak'] },
+          { move: { asset: 'requestingPartyToken', channel: 'authcallout-keycloak', direction: 'forward' } },
+        ] },
+        { on: { arrival: { channel: 'authcallout-keycloak', direction: 'forward', asset: 'requestingPartyToken' } }, do: [
+          { narrate: "Keycloak's Protection API confirms the RPT is active and returns its resolved permissions" },
+          { move: { asset: 'rptPermissions', channel: 'authcallout-keycloak', direction: 'return' } },
+        ] },
+        { on: { arrival: { channel: 'authcallout-keycloak', direction: 'return', asset: 'rptPermissions' } }, do: [
+          { narrate: "auth-callout maps the returned permissions' resource and scope to the extra NATS subject" },
           { acknowledge: { targets: ['auth-callout'], duration: '@acknowledge' } },
           { narrate: 'auth-callout mints and returns a NATS user JWT to the broker, which retains it, connection-scoped' },
           { move: { asset: 'natsConnectRequest', channel: 'broker-auth-callout', direction: 'return' } },

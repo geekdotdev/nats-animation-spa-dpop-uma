@@ -8,12 +8,18 @@ the `diagram-animation` skill (`animation-building-skill/core/descriptor.md`), w
 that check, build, export and sync them.
 
 **Status: UMA flow designed, built and synced into the app.** Starting from the unmodified copy of
-lab 5 (see Provenance below for exactly what changed), the descriptor now models the PAT →
+lab 5 (see Provenance below for exactly what changed), the descriptor models the PAT →
 permission-ticket → RPT round trip against Keycloak's Protection API, sealed into the zero-permission
-JWT and read by `oidc-auth-callout`'s `umamapper` at connect time — see "Why the JWT carries the RPT,
-not the raw permission ticket" below for the key design choice in that flow. `./test.sh` is clean
-(validator and markup check, 0 errors), and the animation has been verified end to end in the
-browser (automated mode, no console errors, one connect carrying the sealed RPT through to the
+JWT at mint time — see "Why the JWT carries the RPT, not the raw permission ticket" below for the key
+design choice in that flow. At CONNECT time, this diagram now depicts `oidc-auth-callout`'s
+`umaintrospectmapper`: a second, live Protection API round trip, this one made by auth-callout itself
+(ch10, `auth-callout` <-> `keycloak`), resolving the sealed RPT's permissions via RFC 7662 token
+introspection rather than verifying it locally. The same lab, and the same sealed tag, can also be
+read by the original `umamapper` (local verification, no second Keycloak call) — which mapper acts is
+an account-level choice (`manifest.json`'s own `uma.type`), not a NATS-level difference; this diagram
+shows the account configured for `introspect`. `./test.sh` is clean (validator and markup check, 0
+errors), and the animation has been verified end to end in the browser (automated mode, no console
+errors, one connect carrying the sealed RPT through auth-callout's own introspection call to the
 terminal authenticated state). Synced into `nats-nkey-demo-priv`'s `callout-pop-zero-permission-uma`
 tab, which already has its own gateway page (no longer a stub).
 
@@ -83,15 +89,23 @@ behavior, faithfully, because nothing UMA-specific had been designed yet. `FINDI
 copied (lab 6 didn't either): the `// FINDING Fn` comments inherited from lab 5 still cite lab 5's
 own `FINDINGS.md` in place, not a local copy.
 
-**Since then, the UMA-specific design has been added:** a new `signing-keycloak` channel and six new
-brown-family assets (`protectionClientCredentials`, `protectionAccessToken`, `permissionTicket`,
-`requestingPartyToken`, and the gold `zpJwtWithRpt` — linked keys plus a ticket) model the PAT grant,
-the permission-ticket mint, and the ticket-to-RPT exchange, chained directly off the browser's
-existing identity-mint request (`key-bound-jwt-issuance`, re-tagged `adapted`) rather than a second,
-denial-triggered round trip — `authorization-delegation` then carries `zpJwtWithRpt` instead of
-`zpJwtWithAccessToken` end to end and narrates auth-callout opening the `uma-rpt` tag alongside the
-access-token claim. See "Why the JWT carries the RPT, not the raw permission ticket" below for why
-the exchange happens at mint time, not at CONNECT.
+**Since then, the UMA-specific design has been added in two stages.** First, a `signing-keycloak`
+channel and six new brown-family assets (`protectionClientCredentials`, `protectionAccessToken`,
+`permissionTicket`, `requestingPartyToken`, and the gold `zpJwtWithRpt` — linked keys plus a ticket)
+model the PAT grant, the permission-ticket mint, and the ticket-to-RPT exchange, chained directly off
+the browser's existing identity-mint request (`key-bound-jwt-issuance`, re-tagged `adapted`) rather
+than a second, denial-triggered round trip. See "Why the JWT carries the RPT, not the raw permission
+ticket" below for why the exchange happens at mint time, not at CONNECT.
+
+Second, a new `authcallout-keycloak` channel (ch10) and one new asset, `rptPermissions` (a filled
+brown shield — the resolved grant, distinct from the ticket-family shapes that ask for one), model
+`umaintrospectmapper`'s own live introspection call: once the ZP User JWT reaches auth-callout
+(`authorization-delegation`), it now sends the sealed RPT to Keycloak and only mints the NATS user
+JWT once the resolved permissions arrive back, instead of verifying the RPT locally. Keycloak's own
+box, Init Containers and the two AUTH-account signing-key volumes all moved slightly (12-16px) to fit
+this third line onto Keycloak's right edge without crossing the other two, and to clear the docked
+signing-key volume from the new line's path at auth-callout's own edge — see the geometry comments in
+`diagram.html` for the exact reasoning.
 
 ## Why the JWT carries the RPT, not the raw permission ticket
 
