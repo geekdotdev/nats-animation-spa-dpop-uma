@@ -53,9 +53,13 @@
       <text class="diagram-sublabel" x="115" y="233" text-anchor="middle" dominant-baseline="central">init-users</text>
     </g>
 
+    <!-- Lowered 12px, the same amount Init Containers and its keystore rows moved down for the
+         UMA addition (see that box's own comment, above): this volume nests in the init-operator
+         row (y180-210 now), and was left behind when that row moved, so it stuck out 8px above the
+         row's top. At y184-206 it's fully inside the row again, same relative position as before. -->
     <g id="dg-vol-opjwt-callout-pop-zero-permission-uma">
-      <rect class="diagram-volume" x="160" y="172" width="90" height="22" rx="4"></rect>
-      <text class="diagram-volume-label" x="205" y="183" text-anchor="middle" dominant-baseline="central">operator jwt</text>
+      <rect class="diagram-volume" x="160" y="184" width="90" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="195" text-anchor="middle" dominant-baseline="central">operator jwt</text>
     </g>
     <!-- spa-server <-> Keycloak (ch6): the server-side code exchange at /auth/callback (Lab 2's
          callout-gateway.html has the same channel). Straight, not curved like the browser-Keycloak
@@ -66,34 +70,50 @@
          on this edge (ch6, ch9, ch10), in the same top-to-bottom order as the boxes they come from.
          Declared here, before the scoped-zero-perm-signing volume immediately below, rather than
          with the diagram's other lines near the end of the file: its straight run from Keycloak to
-         spa-server passes right through where that volume docks (final rect y151-173, x208-340), and
+         spa-server passes right through where that volume docks (final rect y163-185, x208-340), and
          the user wants the line to paint underneath the docked volume there, not over it — document
          order is paint order in SVG, so it has to be declared first. It crosses no other docked
          volume or box along its length. -->
     <path id="dg-line-spakeycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M420,270 L175,122"></path>
+    <!-- Lowered 12px along with vol-opjwt above (nests in the init-users row, y218-346, at the same
+         relative position it held before that row moved), then re-centered, per the user, in the gap
+         between its two neighbors' starting positions: AUTH account signing JWT's lower edge (y272)
+         and nats-user-creds' upper edge (y320) are 48px apart, and this box is 22px tall, so y285
+         splits the remaining 26px evenly, 13px above and 13px below. -->
     <g id="dg-vol-creds-callout-pop-zero-permission-uma">
-      <rect class="diagram-volume" x="139" y="270" width="132" height="22" rx="4"></rect>
-      <text class="diagram-volume-label" x="205" y="281" text-anchor="middle" dominant-baseline="central">scoped-zero-perm-signing</text>
+      <rect class="diagram-volume" x="139" y="285" width="132" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="296" text-anchor="middle" dominant-baseline="central">scoped-zero-perm-signing</text>
     </g>
+    <!-- browser <-> broker (ch1): the direct NATS connection. Stays perfectly vertical at x=740,
+         which is neither box's own center (the broker's is 751, the browser's 675) — the broker
+         sits right of the browser so the AUTH account signing JWT volume that docks at its left
+         edge clears the private network box, and the line meets both boxes off-center but inside
+         them. Declared here, before the nats-user-creds volume below (not with the diagram's other
+         lines near the end of the file): this line runs straight through where that volume docks
+         (final rect x710-798, y204-226, mounted at logging-clients' left edge), and the user wants
+         it to paint underneath the docked volume, not over it — the same treatment
+         dg-line-spakeycloak already gets from scoped-zero-perm-signing, above. -->
+    <path id="dg-line-callout-pop-zero-permission-uma" class="diagram-line" d="M740,105 L740,355"></path>
     <g id="dg-vol-creds2-callout-pop-zero-permission-uma">
-      <rect class="diagram-volume" x="161" y="308" width="88" height="22" rx="4"></rect>
-      <text class="diagram-volume-label" x="205" y="319" text-anchor="middle" dominant-baseline="central">nats-user-creds</text>
+      <rect class="diagram-volume" x="161" y="320" width="88" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="331" text-anchor="middle" dominant-baseline="central">nats-user-creds</text>
     </g>
     <!-- The AUTH account's signing key pair, one volume each, in adjacent rows, touching (sharing an edge), because they are one pair. The icons
          (the descriptor's volume `icons`) are the private and public halves in the same color, and the interpreter
          draws them at the left end of each box and centers the label in what is left. The private key docks tucked
          under auth-callout's left edge and the public key at the broker, below the operator jwt.
-         Both rows sit 10px lower than their first UMA-addition position: the auth-callout-keycloak
-         line (ch10) is now horizontal at y82 (below), clear of the private key's docked rect either
-         way, so there's no longer a reason to hold these up near auth-callout's top edge — moved
-         back down slightly, per the user, toward their original lab 5 position. -->
+         Lowered 12px, then 8px more, per the user: this pair now starts at y228, 10px inside the
+         init-users row's own top edge (y218), and clears operator-jwt's bottom edge (y206) by 22px.
+         None of that was about where this pair ends up docked — at auth-callout and the broker,
+         respectively — so its offset (diagram.animation.js) was adjusted to hold its docked position
+         exactly where it was before this starting-position feedback; see ch10's own comment below. -->
     <g id="dg-vol-authkey-callout-pop-zero-permission-uma">
-      <rect class="diagram-volume" x="135" y="204" width="140" height="22" rx="4"></rect>
-      <text class="diagram-volume-label" x="205" y="215" text-anchor="middle" dominant-baseline="central">AUTH account signing key</text>
+      <rect class="diagram-volume" x="135" y="228" width="140" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="239" text-anchor="middle" dominant-baseline="central">AUTH account signing key</text>
     </g>
     <g id="dg-vol-authpubkey-callout-pop-zero-permission-uma">
-      <rect class="diagram-volume" x="135" y="226" width="140" height="22" rx="4"></rect>
-      <text class="diagram-volume-label" x="205" y="237" text-anchor="middle" dominant-baseline="central">AUTH account signing JWT</text>
+      <rect class="diagram-volume" x="135" y="250" width="140" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="261" text-anchor="middle" dominant-baseline="central">AUTH account signing JWT</text>
     </g>
 
     <!-- After the volumes, not before, so the box paints over the docked
@@ -124,13 +144,6 @@
     <rect id="dg-box-loggingclients-callout-pop-zero-permission-uma" class="diagram-box" x="790" y="185" width="150" height="60" rx="8"></rect>
     <text class="diagram-label" x="865" y="219" text-anchor="middle">logging-clients</text>
 
-    <!-- spa-server has no NATS connection in this lab (it only helps
-         with authentication). The line stays perfectly vertical at x=740,
-         which is neither box's own center: the broker's is 751 and the
-         browser's 675. The broker sits right of the browser so the AUTH account
-         signing JWT volume that docks at its left edge clears the private network
-         box, and the line meets both boxes off-center but inside them. -->
-    <path id="dg-line-callout-pop-zero-permission-uma" class="diagram-line" d="M740,105 L740,355"></path>
     <!-- Hidden until the browser's first click (see initDiagram in
          callout-pop-zero-permission-gateway.js) — not shown just because the rest of the
          diagram is ready. Endpoint is close to the Web Browser box's
@@ -181,7 +194,8 @@
          (signing-service) to non-member (keycloak) crossing, which core/ontology.md's zone rules
          permit. Its signing-service-side touch point sits at y145, not centered on the box's left
          edge (y132-192): the docked scoped-zero-perm-signing volume's final rect lands at y151-173
-         right there (its own offset), and the touch point was moved up, per the user, to clear it
+         right there (its own offset — see diagram.animation.js for why that offset isn't the
+         round number its x suggests), and the touch point was moved up, per the user, to clear it
          rather than land inside it. -->
     <path id="dg-line-signingkeycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M330,145 L175,107"></path>
 
@@ -195,8 +209,8 @@
          same y and the line can run flat. Still the highest of the three lines landing on Keycloak's
          right edge (ch10, ch9, ch6, top to bottom) since auth-callout is the highest of the three
          source boxes, and it clears the docked AUTH-account-signing-key volume (its final rect sits at
-         y40-62 here, per its own offset) with plenty of margin either way now. Crosses the
-         private-network zone edge once, a
+         y40-62 here, restored to its pre-grid-feedback position — see diagram.animation.js) with
+         plenty of margin. Crosses the private-network zone edge once, a
          member (auth-callout) to non-member (keycloak) crossing, the same permitted pattern ch9
          already uses. -->
     <path id="dg-line-authcalloutkeycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M310,82 L175,82"></path>

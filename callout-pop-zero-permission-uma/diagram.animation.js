@@ -139,13 +139,23 @@ export default {
 
   // Start positions stay in the SVG. Offset = the docking move (playVolumeDocking).
   volumes: [
-    { name: 'opjwt', element: 'dg-vol-opjwt', label: 'operator jwt', consumer: 'broker', offset: { x: 442, y: -108 } },
-    { name: 'scoped-signing', element: 'dg-vol-creds', label: 'scoped-zero-perm-signing', consumer: 'signing-service', offset: { x: 69, y: -119 } },
-    { name: 'user-creds', element: 'dg-vol-creds2', label: 'nats-user-creds', consumer: 'logging-clients', offset: { x: 549, y: -104 } },
+    // y offsets below are not the original lab 5 / Phase-B values: the user has since moved each
+    // volume's starting position (visible, pre-dock, inside Init Containers) several times, asking
+    // each time only about that starting appearance, never about where the volume ends up docked —
+    // so each offset's y was adjusted by the same negative amount as its own start's y delta, to
+    // hold the docked (final) position exactly where it was before this round of feedback began
+    // (opjwt: y64 at broker; scoped-signing: y151 at signing-service; user-creds: y204 at
+    // logging-clients — see each volume's own comment in diagram.html for the start-side history).
+    { name: 'opjwt', element: 'dg-vol-opjwt', label: 'operator jwt', consumer: 'broker', offset: { x: 442, y: -120 } },
+    { name: 'scoped-signing', element: 'dg-vol-creds', label: 'scoped-zero-perm-signing', consumer: 'signing-service', offset: { x: 69, y: -134 } },
+    { name: 'user-creds', element: 'dg-vol-creds2', label: 'nats-user-creds', consumer: 'logging-clients', offset: { x: 549, y: -116 } },
     // The AUTH account's signing key pair: two volumes in adjacent rows, touching, the private half docking at auth-callout and
     // the public half at the broker, below the operator jwt. Same icon color, so they read as one pair.
-    { name: 'auth-signing-key', element: 'dg-vol-authkey', label: 'AUTH account signing key', consumer: 'auth-callout', offset: { x: 43, y: -164 }, icons: ['authAccountPrivateKeyHalf'] },
-    { name: 'auth-signing-pub-key', element: 'dg-vol-authpubkey', label: 'AUTH account signing JWT', consumer: 'broker', offset: { x: 409, y: -140 }, icons: ['authAccountPublicKeyHalf'] },
+    // Same reasoning as opjwt/scoped-signing/user-creds above: y adjusted to hold the docked
+    // position at auth-callout (y40) and the broker (y86) exactly where it was before the user's
+    // starting-position feedback, since none of that feedback was about the docked position.
+    { name: 'auth-signing-key', element: 'dg-vol-authkey', label: 'AUTH account signing key', consumer: 'auth-callout', offset: { x: 43, y: -188 }, icons: ['authAccountPrivateKeyHalf'] },
+    { name: 'auth-signing-pub-key', element: 'dg-vol-authpubkey', label: 'AUTH account signing JWT', consumer: 'broker', offset: { x: 409, y: -164 }, icons: ['authAccountPublicKeyHalf'] },
   ],
 
   // The narration log, declared explicitly (core/descriptor.md §2). Its id/class convention is
