@@ -1,16 +1,21 @@
 # nats-animation-spa-dpop-uma
 
-The **animation** for the UMA lab of `nats-nkey-demo-priv` (the app's placeholder tab
-`callout-pop-zero-permission-uma`, "Auth-Callout: BFF-Initiated SPA Login, PoP Zero Permission
+The **animation** for the UMA lab of `nats-nkey-demo-priv` (the app's
+`callout-pop-zero-permission-uma` tab, "Auth-Callout: BFF-Initiated SPA Login, PoP Zero Permission
 (UMA)"): a diagram (`callout-pop-zero-permission-uma/diagram.html`) and the descriptor that
 animates it (`callout-pop-zero-permission-uma/diagram.animation.js`), written in the format of
 the `diagram-animation` skill (`animation-building-skill/core/descriptor.md`), with the scripts
 that check, build, export and sync them.
 
-**Status: unmodified copy of lab 5.** Nothing UMA-specific has been added yet — see Provenance
-below. The app's own `callout-pop-zero-permission-uma` tab is still a "Coming soon" stub (the
-ghost-export work in `nats-nkey-demo-priv`); this repo is the first step toward replacing that
-stub with a real gateway page and diagram.
+**Status: UMA flow designed, built and synced into the app.** Starting from the unmodified copy of
+lab 5 (see Provenance below for exactly what changed), the descriptor now models the PAT →
+permission-ticket → RPT round trip against Keycloak's Protection API, sealed into the zero-permission
+JWT and read by `oidc-auth-callout`'s `umamapper` at connect time — see "Why the JWT carries the RPT,
+not the raw permission ticket" below for the key design choice in that flow. `./test.sh` is clean
+(validator and markup check, 0 errors), and the animation has been verified end to end in the
+browser (automated mode, no console errors, one connect carrying the sealed RPT through to the
+terminal authenticated state). Synced into `nats-nkey-demo-priv`'s `callout-pop-zero-permission-uma`
+tab, which already has its own gateway page (no longer a stub).
 
 ## Files
 
@@ -44,17 +49,20 @@ to leave running.
 `./test.sh` is the quick, no-browser check (validator + markup contract) to run after any edit,
 before bothering to preview at all.
 
-## What the app will hold, once synced
+## What the app holds, synced
 
-All under `nats-nkey-demo-priv/spa-server/public/`, once `./sync-to-app.sh` has something to push
-to (today the app's `callout-pop-zero-permission-uma` tab is a stub with no gateway page — see
-Status above):
+All under `nats-nkey-demo-priv/spa-server/public/`, kept in step by `./sync-to-app.sh`:
 
 | Path | Where it comes from |
 |---|---|
 | `gateways/callout-pop-zero-permission-uma.descriptor.js` | A copy of `callout-pop-zero-permission-uma/diagram.animation.js`, byte for byte. Refreshed by `sync-to-app.sh`. |
 | `interpreter.js` | A copy of the skill's `renderers/anime-svg/interpreter.js`, refreshed by the same script. **Shared with every other lab that uses the interpreter** (today, lab 5) — syncing this diagram changes the interpreter all of them run on. Migrate together, don't sync one at a time. |
-| `gateways/callout-pop-zero-permission-uma-gateway.html` | The lab's gateway page: prose, the diagram block (kept equal to `diagram.html`'s, which `sync-to-app.sh` checks and `--update-block` fixes) and a Continue button. Doesn't exist yet — `sync-to-app.sh` will say so (exit 3) until it's created. |
+| `gateways/callout-pop-zero-permission-uma-gateway.html` | The lab's gateway page: prose, the diagram block (kept equal to `diagram.html`'s, which `sync-to-app.sh` checks and `--update-block` fixes) and a Continue button. |
+
+Run `./sync-to-app.sh [--update-block]` after any change to the descriptor or the drawing; it
+re-validates both before copying anything, and `--update-block` is what actually replaces the app's
+diagram block when `diagram.html`'s has changed (plain `./sync-to-app.sh` only reports the
+difference, exit 3).
 
 ## Provenance
 
@@ -65,20 +73,25 @@ gateway page's diagram block), not lab 6's (`nats-animation-spa-dpop-auth-callou
 started from different labs: this one from lab 5 PoP-zero-permission, DPoP from the same lab 5
 but down its own, already-diverged path).
 
-What changed in the copy: every element id's `-callout-pop-zero-permission` suffix was renamed to
-`-callout-pop-zero-permission-uma` (`diagramLabel` and the markup's ids), the descriptor's
-`markup` now points at the local `diagram.html` instead of the app's gateway page
-(`DIAGRAM_SOURCE=local`, since the app has no gateway page for this lab yet), and `title` gained
-the `(UMA)` suffix. Nothing else — every sequence, fidelity tag and `source:` citation still
-describes lab 5's own behavior, faithfully, because nothing UMA-specific has been designed yet.
-`FINDINGS.md` was not copied (lab 6 didn't either): the `// FINDING Fn` comments inherited from
-lab 5 still cite lab 5's own `FINDINGS.md` in place, not a local copy.
+What changed in the initial copy (before any UMA-specific design work): every element id's
+`-callout-pop-zero-permission` suffix was renamed to `-callout-pop-zero-permission-uma`
+(`diagramLabel` and the markup's ids), the descriptor's `markup` now points at the local
+`diagram.html` instead of the app's gateway page (`DIAGRAM_SOURCE=local`, since the app had no
+gateway page for this lab yet at that point), and `title` gained the `(UMA)` suffix. Nothing else at
+that stage — every sequence, fidelity tag and `source:` citation still described lab 5's own
+behavior, faithfully, because nothing UMA-specific had been designed yet. `FINDINGS.md` was not
+copied (lab 6 didn't either): the `// FINDING Fn` comments inherited from lab 5 still cite lab 5's
+own `FINDINGS.md` in place, not a local copy.
 
-**Next, when the UMA-specific design is ready:** read `core/ontology.md` and `core/workflow.md`
-in the skill, describe the UMA additions (the permission ticket, the exchange for a Requesting
-Party Token, the sealed RPT tag `oidc-auth-callout/umamapper` reads) in the ontology's terms, tag
-each changed or new sequence `adapted` or `metaphor` with a citation, and re-run `./test.sh`
-before previewing again.
+**Since then, the UMA-specific design has been added:** a new `signing-keycloak` channel and six new
+brown-family assets (`protectionClientCredentials`, `protectionAccessToken`, `permissionTicket`,
+`requestingPartyToken`, and the gold `zpJwtWithRpt` — linked keys plus a ticket) model the PAT grant,
+the permission-ticket mint, and the ticket-to-RPT exchange, chained directly off the browser's
+existing identity-mint request (`key-bound-jwt-issuance`, re-tagged `adapted`) rather than a second,
+denial-triggered round trip — `authorization-delegation` then carries `zpJwtWithRpt` instead of
+`zpJwtWithAccessToken` end to end and narrates auth-callout opening the `uma-rpt` tag alongside the
+access-token claim. See "Why the JWT carries the RPT, not the raw permission ticket" below for why
+the exchange happens at mint time, not at CONNECT.
 
 ## Why the JWT carries the RPT, not the raw permission ticket
 

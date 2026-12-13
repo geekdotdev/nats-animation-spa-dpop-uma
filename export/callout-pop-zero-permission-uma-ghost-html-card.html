@@ -1,0 +1,1244 @@
+<!-- diagram-animation export. Generated: change the sources or the profile and regenerate, never this file.
+target: ghost-html-card | diagram: callout-pop-zero-permission-uma | packaging: fragment | anime.js: cdn
+sources (sha256, first 12): descriptor bcd27972d2e9, markup 74a40a399865, shared.css 71cd97914a79, diagram-shared.js d461e8bcf1c2, interpreter 2face8ddcbfb, profile 867ee8131751
+presentation set: diagram-width, diagram-max-width, diagram-margin, log-width, log-max-height, log-padding, log-font-size, log-color, replay-padding, replay-font-size, toggle-font-size | behavior: {"mode":"user-driven","toggle":true} -->
+<style>
+#diagram-callout-pop-zero-permission-uma, #diagram-callout-pop-zero-permission-uma * { box-sizing: border-box; }
+
+.diagram { position: relative; --diagram-w: min(150%, calc(100vw - 5rem)); width: var(--diagram-w); margin-top: 3rem; margin-bottom: 1.5rem; margin-left: calc((100% - var(--diagram-w)) / 2); background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem 1rem 0.5rem; }
+.diagram-log { position: absolute; left: 1rem; bottom: 2.75rem; width: 500px; max-width: calc(100% - 2rem); max-height: 110px; overflow-y: auto; background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 0.4rem 0.55rem; font-size: 0.8rem; line-height: 1.4; color: #444; z-index: 2; }
+.diagram-log p { margin: 0 0 0.2rem; padding-left: 1.25em; text-indent: -1.25em; }
+.diagram-log p:last-child { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .diagram-log { position: static; width: auto; max-width: none; height: 110px; margin: 0.75rem 1rem 0; }
+}
+#diagram-callout-pop-zero-permission-uma-log,
+#diagram-callout-pop-zero-permission-uma-log p { color: #000; }
+.diagram svg { width: 100%; height: auto; display: block; overflow: visible; }
+.diagram-box { fill: #f8f8f8; stroke: #999; stroke-width: 1.5; }
+.diagram-keystore { fill: #eef6ff; stroke: #7fd0ff; stroke-width: 1.5; }
+.diagram-volume { fill: #ffe9b3; stroke: #d9a441; stroke-width: 1.5; }
+.diagram-label { font: 600 12px sans-serif; fill: #333; }
+.diagram-sublabel { font: 500 10px sans-serif; fill: #555; }
+.diagram-volume-label { font: 600 8.5px sans-serif; fill: #6b4c00; pointer-events: none; }
+.diagram-hint { font: 500 9px sans-serif; font-style: italic; fill: #888; pointer-events: none; }
+[id^="dg-vol-"] { transform-box: fill-box; transform-origin: center; }
+.diagram-line { fill: none; stroke: #222; stroke-width: 2; stroke-linecap: round; opacity: 0; }
+.diagram-zone { fill: none; stroke: #888; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.diagram-zone-label { font: italic 500 10px sans-serif; fill: #777; }
+.diagram-watermark-box { stroke-dasharray: none; }
+.diagram-line-mtls { stroke: #00838f; }
+.diagram-line-label { font: italic 500 10px sans-serif; fill: #00838f; pointer-events: none; opacity: 0; }
+.diagram-glow { filter: drop-shadow(0 0 4px rgba(255, 159, 28, 0.9)); }
+.diagram-line-static { opacity: 1; }
+.diagram-crawler { opacity: 0; }
+.diagram-crawler-box { fill: none; stroke: #999; stroke-width: 1; stroke-dasharray: 2 2; }
+.diagram-watermark-text { font: 500 9px sans-serif; fill: #999; }
+.diagram-watermark a .diagram-watermark-text { fill: #1a5fb4; text-decoration: underline; cursor: pointer; }
+.diagram-clickable { cursor: pointer; }
+.diagram-clickable:hover .diagram-box,
+.diagram-clickable:focus-visible .diagram-box { stroke: #333; stroke-width: 2; }
+.diagram-footer { display: flex; align-items: center; justify-content: flex-end; margin-top: 0.5rem; }
+.diagram-replay { margin: 0; padding: 0.3rem 0.85rem; font-size: 0.8rem; }
+
+#diagram-callout-pop-zero-permission-uma {
+  --diagram-width: 100%;
+  --diagram-max-width: 1400px;
+  --diagram-margin: 1.5rem auto;
+  --log-width: 640px;
+  --log-max-height: 150px;
+  --log-padding: 0.5rem 0.7rem;
+  --log-font-size: 1.1rem;
+  --log-color: #000;
+  --replay-padding: 0.55rem 1.4rem;
+  --replay-font-size: 1.1rem;
+  --toggle-font-size: 1.1rem;
+}
+#diagram-callout-pop-zero-permission-uma { width: var(--diagram-width); }
+#diagram-callout-pop-zero-permission-uma { max-width: var(--diagram-max-width); }
+#diagram-callout-pop-zero-permission-uma { margin: var(--diagram-margin); }
+#diagram-callout-pop-zero-permission-uma .diagram-log { width: var(--log-width); }
+#diagram-callout-pop-zero-permission-uma .diagram-log { max-height: var(--log-max-height); }
+#diagram-callout-pop-zero-permission-uma .diagram-log { padding: var(--log-padding); }
+#diagram-callout-pop-zero-permission-uma .diagram-log { font-size: var(--log-font-size); }
+#diagram-callout-pop-zero-permission-uma .diagram-log { color: var(--log-color); }
+#diagram-callout-pop-zero-permission-uma .diagram-log p { color: var(--log-color); }
+#diagram-callout-pop-zero-permission-uma .diagram-log p { opacity: 1; }
+#diagram-callout-pop-zero-permission-uma .diagram-footer .diagram-replay { padding: var(--replay-padding); }
+#diagram-callout-pop-zero-permission-uma .diagram-footer .diagram-replay { font-size: var(--replay-font-size); }
+#diagram-callout-pop-zero-permission-uma .diagram-mode-toggle { font-size: var(--toggle-font-size) !important; }
+</style>
+<div class="diagram" id="diagram-callout-pop-zero-permission-uma">
+  <svg viewBox="0 0 980 450" role="img" aria-label="Diagram of the BFF-Initiated SPA Login, PoP Zero Permission (UMA) lab: Keycloak, the zero-permission signing service, auth-callout, spa-server and the NATS broker, including the signing service's own Protection API round trip to Keycloak for the permission ticket and Requesting Party Token.">
+    <!-- Coordinates here are all shifted +70 in y versus a naive layout,
+         and the viewBox is zero-based rather than "0 -70 920 450" —
+         anime.js v3's path() helper (see showLine/sendBead in
+         callout-pop-zero-permission-gateway.js) miscomputes points by exactly the viewBox's
+         min-y when it's negative, offsetting every animated crawler.
+         Verified directly: a zero-based viewBox does not have this bug. -->
+    <!-- Private network boundary around auth-callout and the signing
+         service specifically: both hold real signing-key material and their
+         own header comments say outright they must never be reachable from
+         outside this compose network (unlike logging-clients, which also
+         has no published port but isn't part of this particular trust
+         story). Drawn first so it paints behind the two boxes it encloses,
+         dashed rather than solid to read as a zone rather than a component,
+         and not part of the animated sequence — it's a static fact about
+         the topology, not something that "becomes" true partway through the
+         diagram. -->
+    <rect id="dg-zone-privatenet-callout-pop-zero-permission-uma" class="diagram-zone" x="294" y="1" width="242" height="206" rx="10"></rect>
+    <text class="diagram-zone-label" x="302" y="14">Private network</text>
+
+    <!-- A WATERMARK's zone (core/descriptor.md §3.3): a plain rect with no members, in the one genuinely
+         free corner of this canvas — top-right, clear of every box and of the private-network zone.
+         Not top-left or bottom-left: the event log is a bottom-anchored HTML overlay (shared.css
+         .diagram-log), so anything meant to stay visible avoids the bottom of the canvas.
+         diagram-watermark-box (alongside diagram-zone): a solid outline, not the dashed pattern a real
+         zone uses — it's an attribution box, not a trust boundary. Width sized for its two lines of text
+         (the credit line plus an author name); right edge held at 965 to stay clear of the canvas edge. -->
+    <rect id="dg-zone-credits-callout-pop-zero-permission-uma" class="diagram-zone diagram-watermark-box" x="625" y="6" width="340" height="24" rx="4"></rect>
+    <rect id="dg-box-keycloak-callout-pop-zero-permission-uma" class="diagram-box" x="25" y="65" width="150" height="60" rx="8"></rect>
+    <text class="diagram-label" x="100" y="99" text-anchor="middle">Keycloak</text>
+
+    <g id="dg-init-containers-callout-pop-zero-permission-uma">
+      <rect class="diagram-box" x="25" y="140" width="180" height="204" rx="8"></rect>
+      <text class="diagram-label" x="115" y="158" text-anchor="middle">Init Containers</text>
+
+      <rect class="diagram-keystore" x="45" y="168" width="140" height="30" rx="5"></rect>
+      <text class="diagram-sublabel" x="115" y="183" text-anchor="middle" dominant-baseline="central">init-operator</text>
+
+      <rect class="diagram-keystore" x="45" y="206" width="140" height="128" rx="5"></rect>
+      <text class="diagram-sublabel" x="115" y="221" text-anchor="middle" dominant-baseline="central">init-users</text>
+    </g>
+
+    <g id="dg-vol-opjwt-callout-pop-zero-permission-uma">
+      <rect class="diagram-volume" x="160" y="172" width="90" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="183" text-anchor="middle" dominant-baseline="central">operator jwt</text>
+    </g>
+    <g id="dg-vol-creds-callout-pop-zero-permission-uma">
+      <rect class="diagram-volume" x="139" y="270" width="132" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="281" text-anchor="middle" dominant-baseline="central">scoped-zero-perm-signing</text>
+    </g>
+    <g id="dg-vol-creds2-callout-pop-zero-permission-uma">
+      <rect class="diagram-volume" x="161" y="308" width="88" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="319" text-anchor="middle" dominant-baseline="central">nats-user-creds</text>
+    </g>
+    <!-- The AUTH account's signing key pair, one volume each, in adjacent rows, touching (sharing an edge), because they are one pair. The icons
+         (the descriptor's volume `icons`) are the private and public halves in the same color, and the interpreter
+         draws them at the left end of each box and centers the label in what is left. The private key docks tucked
+         under auth-callout's left edge and the public key at the broker, below the operator jwt. -->
+    <g id="dg-vol-authkey-callout-pop-zero-permission-uma">
+      <rect class="diagram-volume" x="135" y="210" width="140" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="221" text-anchor="middle" dominant-baseline="central">AUTH account signing key</text>
+    </g>
+    <g id="dg-vol-authpubkey-callout-pop-zero-permission-uma">
+      <rect class="diagram-volume" x="135" y="232" width="140" height="22" rx="4"></rect>
+      <text class="diagram-volume-label" x="205" y="243" text-anchor="middle" dominant-baseline="central">AUTH account signing JWT</text>
+    </g>
+
+    <!-- After the volumes, not before, so the box paints over the docked
+         AUTH-account-signing-key volume's right edge ("tucked under"). -->
+    <rect id="dg-box-authcallout-callout-pop-zero-permission-uma" class="diagram-box" x="310" y="27" width="140" height="60" rx="8"></rect>
+    <text class="diagram-label" x="380" y="61" text-anchor="middle">auth-callout</text>
+
+    <!-- The signing service sits midway between auth-callout (above) and spa-server
+         (below): both are 57-58px away. Two label lines because the name is long.
+         Drawn after the volumes, not before, so it paints over the docked
+         scoped-zero-perm-signing volume's right edge (the volume is tucked under it). -->
+    <rect id="dg-box-signingservice-callout-pop-zero-permission-uma" class="diagram-box" x="330" y="132" width="190" height="60" rx="8"></rect>
+    <text class="diagram-label" x="425" y="158" text-anchor="middle">dpop-zero-permission-</text>
+    <text class="diagram-label" x="425" y="174" text-anchor="middle">user-signing-service</text>
+
+    <rect id="dg-box-broker-callout-pop-zero-permission-uma" class="diagram-box" x="676" y="45" width="150" height="60" rx="8"></rect>
+    <text class="diagram-label" x="751" y="79" text-anchor="middle">NATS Broker</text>
+
+    <rect id="dg-box-spa-callout-pop-zero-permission-uma" class="diagram-box" x="420" y="250" width="150" height="60" rx="8"></rect>
+    <text class="diagram-label" x="495" y="284" text-anchor="middle">spa-server</text>
+
+    <g id="dg-node-browser-callout-pop-zero-permission-uma" tabindex="0" role="button" aria-label="Send a message from the browser to the NATS broker">
+      <rect class="diagram-box" x="600" y="355" width="150" height="60" rx="8"></rect>
+      <text class="diagram-label" x="675" y="382" text-anchor="middle">Web Browser</text>
+      <text class="diagram-hint" x="675" y="399" text-anchor="middle">Click to request login form</text>
+    </g>
+
+    <rect id="dg-box-loggingclients-callout-pop-zero-permission-uma" class="diagram-box" x="790" y="185" width="150" height="60" rx="8"></rect>
+    <text class="diagram-label" x="865" y="219" text-anchor="middle">logging-clients</text>
+
+    <!-- spa-server has no NATS connection in this lab (it only helps
+         with authentication). The line stays perfectly vertical at x=740,
+         which is neither box's own center: the broker's is 751 and the
+         browser's 675. The broker sits right of the browser so the AUTH account
+         signing JWT volume that docks at its left edge clears the private network
+         box, and the line meets both boxes off-center but inside them. -->
+    <path id="dg-line-callout-pop-zero-permission-uma" class="diagram-line" d="M740,105 L740,355"></path>
+    <!-- Hidden until the browser's first click (see initDiagram in
+         callout-pop-zero-permission-gateway.js) — not shown just because the rest of the
+         diagram is ready. Endpoint is close to the Web Browser box's
+         top-left corner rather than centered on its top edge — at ~49deg
+         from horizontal, the old endpoint (649,355) put this line's own
+         angle close enough to the authChallenge icon's 45deg X-strokes
+         that the X was hard to read as a cross rather than a continuation
+         of the line; ~67deg reads clearly as an X again. Now ~42deg: the
+         spa-server end sits near that box's bottom-right corner (10px in,
+         same inset as this end) to keep the line short and steep. No X-shaped
+         crawler travels this channel in lab 5, so that constraint no longer
+         applies here. -->
+    <path id="dg-line-browser-callout-pop-zero-permission-uma" class="diagram-line" d="M560,310 L610,355"></path>
+    <!-- broker <-> auth-callout: the $SYS.REQ.USER.AUTH delegation. Hidden until
+         the browser's CONNECT reaches the broker; runs just above the docked
+         operator-jwt volume. -->
+    <path id="dg-line-authcallout-callout-pop-zero-permission-uma" class="diagram-line" d="M676,55 L450,57"></path>
+    <!-- spa-server <-> dpop-zero-permission-user-signing-service: hidden until the
+         Initiate Session request reaches spa-server. -->
+    <!-- The only mutually-authenticated connection in this diagram (see
+         init-certs/init-certs.sh and both services' TLS_CLIENT_CA_FILE /
+         TLS_ALLOWED_CLIENT_CN env vars): spa-server presents a client
+         certificate the signing service verifies, on top of the signing
+         service's own server certificate spa-server verifies — recolored
+         and labeled statically (not part of the animated sequence) to flag
+         that, distinct from every other plain-black line here. -->
+    <path id="dg-line-signingservice-callout-pop-zero-permission-uma" class="diagram-line diagram-line-mtls" d="M495,250 L495,192"></path>
+    <text id="dg-line-signingservice-label-callout-pop-zero-permission-uma" class="diagram-line-label" x="502" y="221" dominant-baseline="central">mTLS</text>
+    <path id="dg-line-loggingclient-callout-pop-zero-permission-uma" class="diagram-line" d="M786,105 L846,185"></path>
+    <!-- An S-curve rather than a straight elbow: it leaves the Web Browser
+         box horizontally and arrives at Keycloak's bottom edge, the same
+         path labs 2 and 3 use. Each control point's x is
+         close to its own anchor (short handle) rather than near the curve's
+         midpoint — that's what gives the two corners their tight, sharp
+         feel; a control point far from its anchor (near the shared
+         midpoint) produces a long, soft, gradually-turning sweep instead.
+         The resulting diagonal run through the middle still passes well
+         clear of both the event log (bottom-left) and the auth-callout
+         box. -->
+    <path id="dg-line-keycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M600,385 C470,385 200,300 140,125"></path>
+
+    <!-- spa-server <-> Keycloak (ch6): the server-side code exchange at /auth/callback (Lab 2's
+         callout-gateway.html has the same channel). Straight, not curved like the browser-Keycloak
+         line above — it cuts across the private-network zone, which is an accepted violation of the
+         usual no-crossing rule here, not an oversight. Lands low on Keycloak's right edge, close to
+         the bottom-right corner (the straight part of that edge runs y 73-117, given the box's own
+         rx=8) — pulled down from its earlier (175,95) so it no longer crosses the signing-service line
+         below, per the user. -->
+    <path id="dg-line-spakeycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M420,270 L175,116"></path>
+
+    <!-- signing-service <-> Keycloak (ch9, UMA addition): the Protection API conversation
+         (oidc-auth-callout's umaticket.Client, called from the signing service — see
+         diagram.animation.js). Straight, from the signing-service box's left edge to Keycloak's
+         right edge, high up (near y=80, well above the spa-Keycloak line's (175,116)) so the two no
+         longer cross each other: it passes under the auth-callout box and crosses the private-network
+         zone edge once, a member (signing-service) to non-member (keycloak) crossing, which
+         core/ontology.md's zone rules permit. -->
+    <path id="dg-line-signingkeycloak-callout-pop-zero-permission-uma" class="diagram-line" d="M330,162 L175,80"></path>
+  </svg>
+  <div class="diagram-log" id="diagram-callout-pop-zero-permission-uma-log"></div>
+  <div class="diagram-footer">
+    <button class="diagram-replay" type="button" id="diagram-callout-pop-zero-permission-uma-replay">&#9654; Replay</button>
+  </div>
+</div>
+<script type="module">
+import anime from "https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.es.js";
+
+const shared = (function () {
+// Utilities genuinely shared by all three gateway diagrams — the only
+// things in this split that are shared rather than copied per lab, because
+// they're tab-agnostic plumbing (an SVG namespace constant, a crawler-shape
+// dictionary, a scrolling-log helper, a volume-docking animation), not any
+// one lab's own flow. Each gateway's own script (gateways/*-gateway.js)
+// stays a fully independent, self-contained copy otherwise.
+
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+// The visual vocabulary of "what kind of thing is crawling this line" —
+// broader than just crawlers even though createCrawlerElement (the only
+// current consumer) always builds a crawling bead from it: a shape+color
+// per concept a diagram might ever need to depict, auth-flow steps and raw
+// NATS protocol frames alike. 'payload' is the bright orange NATS-message
+// dot; the rest are steps we're filling in incrementally as each gateway
+// wires them up.
+const ICONOGRAPHY = {
+  payload: { shape: 'circle', fill: '#ff9f1c' }, // a NATS message
+  anonymousRequest: { shape: 'circle', fill: '#999' }, // gray: a request with no identity attached yet
+  signInRequest: { shape: 'circle', fill: '#1a5fb4' }, // dark blue: the browser's sign-in request to the identity provider (the response is tokenResponse)
+  nonceChallenge: { shape: 'circle', fill: '#8fd694' }, // light green: a nonce challenge
+  signedNonceChallenge: { shape: 'circle', fill: '#1c7a30' }, // dark green: a signed nonce challenge
+  redirect: { shape: 'triangle', fill: '#e91e63' }, // pink triangle: an HTTP redirect (Keycloak sending the browser back to the app with an authorization code)
+  appRedirect: { shape: 'triangle', fill: '#e91e63' }, // same pink triangle as redirect — spa-server sending the browser back into the app after /auth/callback. Only its own gateway script's asset-type string ('redirect' both times, in real code) and the descriptor's own lane-scoped rule dispatch tell the two apart; the icon is identical.
+  tokenExchange: { shape: 'text', text: '⇄', fill: '#8e44ad' }, // purple exchange arrows: an authorization-code-for-tokens exchange request
+  tokenResponse: { shape: 'circle', fill: '#8e44ad' }, // purple: an OIDC JSON token response (id_token/access_token/refresh_token)
+  natsUserJwt: { shape: 'circle', fill: '#d4a017' }, // gold: a minted, per-connection NATS user JWT
+  accessToken: { shape: 'circle', stroke: '#8e44ad', strokeWidth: '2' }, // hollow purple circle: a single OIDC access token presented on its own (tokenResponse is the whole set Keycloak returns)
+  zeroPermissionJwt: { shape: 'circle', stroke: '#d4a017', strokeWidth: '2' }, // hollow gold circle: a NATS user JWT carrying no permissions of its own (natsUserJwt is the filled version)
+  authenticatedRequest: { shape: 'square', fill: '#00838f' }, // solid teal square: a request that carries the caller's verified session/access token (spa-server relaying it to a back-end service)
+  publicKey: { shape: 'circle', fill: '#00838f' }, // teal: a browser-generated public key submitted for signing (with the session's access token attached server-side)
+  authChallenge: { shape: 'x', stroke: '#c0392b', strokeWidth: '2' }, // red X: a 401 challenge (missing/invalid token)
+  pageServe: { shape: 'square', stroke: '#888' }, // hollow square: an HTML page being served
+  natsInfoRequest: { shape: 'lock', fill: '#000' }, // black closed padlock: the broker's NATS protocol INFO frame (carries the nonce to sign) — nothing proven yet
+  natsConnectRequest: { shape: 'lockOpenKey', fill: '#000', keyColor: '#f1c40f' }, // black open padlock, tilted, + yellow key: a NATS CONNECT frame carrying a user JWT + the signed nonce challenge — proof of possession presented
+  natsOk: { shape: 'text', text: 'OK', fill: '#27ae60' }, // green "OK": the broker's +OK acceptance of a signed CONNECT (real because every client in this demo connects with verbose: true; NATS only sends +OK when a client asks for it)
+  natsAuthFailed: { shape: 'x', stroke: '#c0392b', strokeWidth: '2' }, // red X: the broker rejects a signed CONNECT — not yet wired into any flow
+  keySignature: { shape: 'circle', fill: '#1c7a30' }, // dark green: a signature made with the browser's own key, whether a DPoP proof (a JWT signed for one request) or the signed nonce at NATS connect — it travels with what it vouches for as a composite crawler
+  zpJwtWithAccessToken: { shape: 'linkedKeys', fill: '#d4a017' }, // gold linked keys, two keys with interlocked bows (no ring): a zero-permission JWT minted with the OIDC access token baked in as a claim — one signed artifact from mint time on, not two objects co-traveling a channel (that's zeroPermissionJwt + accessToken as a composite crawler instead; see iconography.md)
+  // Key pairs: outline-only half-squares, both halves of a pair in the SAME color. The public half has a
+  // semicircular notch cut into its inner edge, the private half has the matching bump, so each pair's halves
+  // fit together and the color says which halves belong together when one diagram shows several pairs. The
+  // unprefixed set is the generic pair; a named pair (browser, authAccount) has its own color. Entries are
+  // spelled out, not generated, because tools read this table as text. To add a pair, copy three lines and
+  // change the prefix and the stroke.
+  publicKeyHalf: { shape: 'keyHalf', half: 'public', stroke: '#00838f', strokeWidth: 1.6 }, // the half that verifies: notch
+  privateKeyHalf: { shape: 'keyHalf', half: 'private', stroke: '#00838f', strokeWidth: 1.6 }, // the half that signs: bump
+  keyPair: { shape: 'keyPair', stroke: '#00838f', strokeWidth: 1.6 }, // both halves, bump seated in the notch, with a seam
+  browserPublicKeyHalf: { shape: 'keyHalf', half: 'public', stroke: '#2e7d32', strokeWidth: 1.6 }, // the browser's own key pair (the DPoP key): green
+  browserPrivateKeyHalf: { shape: 'keyHalf', half: 'private', stroke: '#2e7d32', strokeWidth: 1.6 },
+  browserKeyPair: { shape: 'keyPair', stroke: '#2e7d32', strokeWidth: 1.6 },
+  authAccountPublicKeyHalf: { shape: 'keyHalf', half: 'public', stroke: '#1565c0', strokeWidth: 1.6 }, // the AUTH account's signing key pair: blue
+  authAccountPrivateKeyHalf: { shape: 'keyHalf', half: 'private', stroke: '#1565c0', strokeWidth: 1.6 },
+  authAccountKeyPair: { shape: 'keyPair', stroke: '#1565c0', strokeWidth: 1.6 },
+  // Keycloak's Protection API / UMA family: brown, a new hue distinct from NATS gold and OIDC purple.
+  // Shape carries the specific kind within the family, same convention as the teal spa-server family.
+  protectionClientCredentials: { shape: 'circle', fill: '#8d6e63' }, // filled brown: eventbusdpop's client_id+secret, a client-credentials grant request to Keycloak's Protection API
+  protectionAccessToken: { shape: 'circle', stroke: '#8d6e63', strokeWidth: '2' }, // hollow brown: the Protection API access token (PAT) Keycloak grants eventbusdpop — scoped to resource/ticket management, distinct from the browser's own OIDC access token
+  permissionTicket: { shape: 'ticket', fill: '#8d6e63' }, // filled brown ticket stub: a UMA permission ticket minted by Keycloak's Protection API, not yet redeemed
+  requestingPartyToken: { shape: 'ticket', stroke: '#8d6e63', strokeWidth: '1.3' }, // hollow brown ticket: the RPT — the same ticket, redeemed at the exchange step. Keycloak literally returns it as an "access_token" (umaticket/client.go's exchangeTicket), but it's drawn in the ticket family, not accessToken's purple OIDC look, since it's a Keycloak UMA artifact, not the browser's own OIDC token, and accessToken already plays a different role (the bearer credential) in the same sequence.
+  zpJwtWithRpt: { shape: 'keyAndTicket', fill: '#d4a017' }, // gold linked keys + a ticket: a zero-permission JWT minted with a UMA RPT sealed in as a second claim, alongside the access-token claim (the same linked-keys artwork zpJwtWithAccessToken uses) — one signed artifact, not three objects co-traveling a channel
+};
+
+// Builds the actual SVG element for an iconography entry. Solid types
+// (payload, anonymousRequest, ...) are filled circles; types with a
+// `stroke` instead of a `fill` render hollow (fill:none, colored outline
+// only) — that's the distinction 'authChallenge' and 'pageServe' use.
+// 'lock'/'lockOpenKey' are compound (a <g> of several shapes, not one
+// primitive) but still themed from a single `fill`, same as any other
+// solid type. Every crawler still gets `color` set from its fill/stroke,
+// even though .diagram-crawler currently applies no glow — that was
+// removed for making compound icons like the lock/key look fuzzy when
+// applied indiscriminately to every type; `color` is left in place so a
+// glow can be reintroduced for just a few chosen types later without
+// touching this function again.
+function buildIcon(type) {
+  const def = ICONOGRAPHY[type];
+  let el;
+  if (def.shape === 'circle') {
+    el = document.createElementNS(SVG_NS, 'circle');
+    el.setAttribute('r', '6');
+    el.setAttribute('cx', '0');
+    el.setAttribute('cy', '0');
+  } else if (def.shape === 'triangle') {
+    el = document.createElementNS(SVG_NS, 'polygon');
+    el.setAttribute('points', '-6,-6 -6,6 7,0');
+  } else if (def.shape === 'square') {
+    el = document.createElementNS(SVG_NS, 'rect');
+    el.setAttribute('x', '-6');
+    el.setAttribute('y', '-6');
+    el.setAttribute('width', '12');
+    el.setAttribute('height', '12');
+    el.setAttribute('rx', '1');
+  } else if (def.shape === 'x') {
+    el = document.createElementNS(SVG_NS, 'path');
+    el.setAttribute('d', 'M-6,-6 L6,6 M-6,6 L6,-6');
+    el.style.strokeLinecap = 'round';
+  } else if (def.shape === 'text') {
+    el = document.createElementNS(SVG_NS, 'text');
+    el.textContent = def.text;
+    el.setAttribute('text-anchor', 'middle');
+    el.setAttribute('dominant-baseline', 'central');
+    el.setAttribute('font-size', '11');
+    el.setAttribute('font-weight', 'bold');
+    el.setAttribute('font-family', 'sans-serif');
+  } else if (def.shape === 'lock') {
+    // Closed shackle, straight down into the body — locked. Sized ~15%
+    // larger than a plain circle/square icon so the shape reads clearly at
+    // this scale.
+    el = document.createElementNS(SVG_NS, 'g');
+    el.innerHTML = `
+      <path d="M -3.22,-1.38 v-2.99 a3.22,3.22 0 0 1 6.44,0 v2.99" fill="none" stroke="${def.fill}" stroke-width="1.7" stroke-linecap="round"></path>
+      <rect x="-4.6" y="-1.38" width="9.2" height="8.05" rx="1.6" fill="${def.fill}"></rect>
+      <rect x="-0.63" y="0.92" width="1.26" height="2.3" rx="0.29" fill="#fff"></rect>
+    `;
+  } else if (def.shape === 'lockOpenKey') {
+    // Same body as 'lock' (same ~15% size bump), but the whole lock is
+    // tilted 40 degrees left and its shackle swings open wide on the
+    // opposite side from a naive mirror — reading more clearly as "popped
+    // open" than an upright lock with just its shackle lifted. A key (~20%
+    // bigger again, and colored separately via keyColor so it reads as a
+    // distinct object rather than one solid-colored blob) sits inserted in
+    // the keyhole, tilting together with the lock as one object.
+    el = document.createElementNS(SVG_NS, 'g');
+    const keyColor = def.keyColor || def.fill;
+    el.innerHTML = `
+      <g transform="rotate(-40)">
+        <g transform="rotate(50 -2.2 -3.9)">
+          <path d="M -3,-1.15 v-2.76 a3,3 0 1 1 6,0 v2.76" fill="none" stroke="${def.fill}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </g>
+        <rect x="-4.6" y="-1.15" width="9.2" height="8.05" rx="1.6" fill="${def.fill}"></rect>
+        <rect x="-0.63" y="1.04" width="1.26" height="2.3" rx="0.29" fill="#fff"></rect>
+        <circle cx="8.15" cy="2.53" r="1.8" fill="none" stroke="${keyColor}" stroke-width="1.3"></circle>
+        <rect x="1.15" y="1.98" width="5.5" height="1.2" fill="${keyColor}"></rect>
+        <rect x="2.03" y="3.18" width="1.08" height="1.32" fill="${keyColor}"></rect>
+        <rect x="3.6" y="3.18" width="1.08" height="1.32" fill="${keyColor}"></rect>
+      </g>
+    `;
+  } else if (def.shape === 'linkedKeys') {
+    // Two keys with no joining ring: their bows interlock like chain links and
+    // the shafts fan out below in an inverted V. Each key is the exact artwork
+    // from 'lockOpenKey' (bow centered at 8.15,2.53; same hollow bow, shaft and
+    // two teeth). The first sits at the same -40 degree tilt it has in the open
+    // padlock; the second is that key rotated a further 90 degrees
+    // counter-clockwise (-130). Bow centers are 1.9 apart; the translate
+    // re-centers the pair's bounding box on the origin like every other crawler,
+    // and the scale(2) in front of it doubles the whole icon (strokes included)
+    // so the keys read at this size.
+    el = document.createElementNS(SVG_NS, 'g');
+    const key = `
+      <circle cx="8.15" cy="2.53" r="1.8" fill="none" stroke="${def.fill}" stroke-width="1.3"></circle>
+      <rect x="1.15" y="1.98" width="5.5" height="1.2" fill="${def.fill}"></rect>
+      <rect x="2.03" y="3.18" width="1.08" height="1.32" fill="${def.fill}"></rect>
+      <rect x="3.6" y="3.18" width="1.08" height="1.32" fill="${def.fill}"></rect>
+    `;
+    el.innerHTML = `
+      <g transform="scale(2) translate(0.3,-2)">
+        <g transform="translate(-0.95,0) rotate(-40) translate(-8.15,-2.53)">${key}</g>
+        <g transform="translate(0.95,0) rotate(-130) translate(-8.15,-2.53)">${key}</g>
+      </g>
+    `;
+  } else if (def.shape === 'ticket') {
+    // A rounded-rect stub with a perforated line near its right edge: a classic ticket silhouette.
+    // Filled (permissionTicket): the dashed line and the two notches cut into the top/bottom edges
+    // are drawn in white, the same "cut a hole by drawing it in the background colour" technique the
+    // lock shapes above already use. Hollow (requestingPartyToken, the RPT — the same ticket,
+    // redeemed): there is no fill to cut into, so the perforation is drawn as a dashed outline in the
+    // same stroke colour instead, and the notches are dropped (the outline alone reads as "ticket").
+    el = document.createElementNS(SVG_NS, 'g');
+    el.innerHTML = def.stroke
+      ? `
+      <rect x="-7" y="-5" width="14" height="10" rx="2" fill="none" stroke="${def.stroke}" stroke-width="${def.strokeWidth || 1.3}"></rect>
+      <line x1="2" y1="-5" x2="2" y2="5" stroke="${def.stroke}" stroke-width="${def.strokeWidth || 1.3}" stroke-dasharray="1.5,1.3"></line>
+    `
+      : `
+      <rect x="-7" y="-5" width="14" height="10" rx="2" fill="${def.fill}"></rect>
+      <line x1="2" y1="-5" x2="2" y2="5" stroke="#fff" stroke-width="1" stroke-dasharray="1.5,1.3"></line>
+      <circle cx="2" cy="-5" r="1.4" fill="#fff"></circle>
+      <circle cx="2" cy="5" r="1.4" fill="#fff"></circle>
+    `;
+  } else if (def.shape === 'keyAndTicket') {
+    // The two linked keys 'linkedKeys' draws (the zero-permission JWT's existing access-token claim,
+    // identical artwork) plus a ticket beside them (the new UMA RPT claim, sealed in alongside it):
+    // the re-minted JWT enveloping both as sealed claims, one signed artifact, not three objects
+    // co-traveling a channel.
+    el = document.createElementNS(SVG_NS, 'g');
+    const key = `
+      <circle cx="8.15" cy="2.53" r="1.8" fill="none" stroke="${def.fill}" stroke-width="1.3"></circle>
+      <rect x="1.15" y="1.98" width="5.5" height="1.2" fill="${def.fill}"></rect>
+      <rect x="2.03" y="3.18" width="1.08" height="1.32" fill="${def.fill}"></rect>
+      <rect x="3.6" y="3.18" width="1.08" height="1.32" fill="${def.fill}"></rect>
+    `;
+    const ticket = `
+      <rect x="-7" y="-5" width="14" height="10" rx="2" fill="${def.fill}"></rect>
+      <line x1="2" y1="-5" x2="2" y2="5" stroke="#fff" stroke-width="1" stroke-dasharray="1.5,1.3"></line>
+      <circle cx="2" cy="-5" r="1.4" fill="#fff"></circle>
+      <circle cx="2" cy="5" r="1.4" fill="#fff"></circle>
+    `;
+    el.innerHTML = `
+      <g transform="translate(-9,0)">
+        <g transform="scale(2) translate(0.3,-2)">
+          <g transform="translate(-0.95,0) rotate(-40) translate(-8.15,-2.53)">${key}</g>
+          <g transform="translate(0.95,0) rotate(-130) translate(-8.15,-2.53)">${key}</g>
+        </g>
+      </g>
+      <g transform="translate(14,1) scale(0.78)">${ticket}</g>
+    `;
+  } else if (def.shape === 'keyHalf' || def.shape === 'keyPair') {
+    // A key pair is a 12-unit square split down the middle, drawn as outlines only. The public half has a
+    // semicircle (radius 3, centered on the split) cut out of its inner edge; the private half has that same
+    // semicircle added to its inner edge, so the two fit like a puzzle joint and read as one square when
+    // adjacent. Both halves take the pair's one stroke color. Drawn in the square's own coordinates (split at
+    // x=0), then scaled 1.25, which makes it 15 units tall at its own size. A lone half is translated so its own bounding box is
+    // centered on the origin like every other crawler (public spans x -6..0, private -3..6); the pair is pushed
+    // 1.5 units apart each way so a seam shows where they meet, wide enough that the two outlines don't merge.
+    const PUBLIC = 'M -6,-6 H 0 V -3 A 3,3 0 0 0 0,3 V 6 H -6 Z';
+    const PRIVATE = 'M 0,-6 H 6 V 6 H 0 V 3 A 3,3 0 0 1 0,-3 Z';
+    const outline = (d, dx) => `<path d="${d}" transform="translate(${dx},0)" fill="none" stroke="${def.stroke}" stroke-width="${def.strokeWidth}" stroke-linejoin="round"></path>`;
+    el = document.createElementNS(SVG_NS, 'g');
+    el.innerHTML = def.shape === 'keyPair'
+      ? `<g transform="scale(1.25)">${outline(PUBLIC, -1.5)}${outline(PRIVATE, 1.5)}</g>`
+      : `<g transform="scale(1.25)">${def.half === 'public' ? outline(PUBLIC, 3) : outline(PRIVATE, -1.5)}</g>`;
+  }
+  el.style.fill = def.fill || 'none';
+  if (def.stroke) {
+    el.style.stroke = def.stroke;
+    el.style.strokeWidth = def.strokeWidth || '1';
+  }
+  el.style.color = def.stroke || def.fill;
+  el.style.opacity = 1;
+  return el;
+}
+
+// An icon on the move: the shape for `type`, hidden until the interpreter shows it, and removed on Reset.
+// Sized for travelling a channel (about 12 units across).
+function createCrawlerElement(type) {
+  const el = buildIcon(type);
+  el.setAttribute('class', 'diagram-crawler');
+  return el;
+}
+
+// An icon standing still, to annotate or decorate a node, a volume or any other part of the diagram. It is
+// not a crawler: no `diagram-crawler` class, so it is visible as soon as it is added and the interpreter's
+// Reset does not remove it. `size` is its visible height in diagram units, strokes included, and (x, y) is
+// where its center goes; `place(x, y)` moves it later. `iconWidth` is its visible width at that size, so a
+// caller can lay out a row of them. The descriptor's node `icons` use this (core/descriptor.md section 3.5).
+// 24 is a good size on a 60-unit-tall service box; on a 22-unit-tall volume, 16 fits.
+// Design size [width, height] of each shape in its own units, strokes included. The key halves are drawn at
+// 1.25 times a 12-unit square, plus the stroke; the lock and key shapes are approximate.
+const ICON_DESIGN_SIZE = { circle: [12, 12], triangle: [13, 12], square: [12, 12], x: [12, 12], text: [14, 12], lock: [11, 14.5], lockOpenKey: [20, 17], linkedKeys: [17, 24], ticket: [14, 10], keyAndTicket: [30, 24] };
+function iconDesignSize(def) {
+  if (def.shape === 'keyHalf') return [(def.half === 'public' ? 7.5 : 11.25) + 1.25 * (def.strokeWidth || 1.6), 15 + 1.25 * (def.strokeWidth || 1.6)];
+  if (def.shape === 'keyPair') return [18.75 + 1.25 * (def.strokeWidth || 1.6), 15 + 1.25 * (def.strokeWidth || 1.6)];
+  return ICON_DESIGN_SIZE[def.shape] || [12, 12];
+}
+function createIconElement(type, { x = 0, y = 0, size = 24 } = {}) {
+  const def = ICONOGRAPHY[type];
+  if (!def) throw new Error(`unknown icon "${type}"`);
+  const [w, h] = iconDesignSize(def);
+  const k = size / h;
+  const wrapper = document.createElementNS(SVG_NS, 'g');
+  wrapper.setAttribute('class', 'diagram-icon');
+  wrapper.appendChild(buildIcon(type));
+  wrapper.iconWidth = w * k;
+  wrapper.place = (nx, ny) => wrapper.setAttribute('transform', `translate(${nx},${ny}) scale(${k})`);
+  wrapper.place(x, y);
+  return wrapper;
+}
+
+const DIAGRAM_LOG_MAX_LINES = 40;
+
+// Appends one line to a diagram's scrolling transition log and scrolls it
+// into view. Shared across all three gateways' controllers — each just
+// passes its own log element's selector and a short, present-tense
+// description of whatever just started crawling. Caps the line count so a
+// long-running autonomous loop (the demo gateway's logging-client traffic)
+// doesn't grow the DOM forever.
+function logDiagramTransition(logSelector, message) {
+  const log = document.querySelector(logSelector);
+  if (!log) return;
+  const p = document.createElement('p');
+  // innerHTML rather than textContent so a message can carry simple inline
+  // markup (e.g. <i>) — safe because every call site passes a static
+  // string literal, never anything derived from user input.
+  p.innerHTML = message;
+  log.appendChild(p);
+  while (log.children.length > DIAGRAM_LOG_MAX_LINES) {
+    log.removeChild(log.firstChild);
+  }
+  log.scrollTop = log.scrollHeight;
+}
+
+// Performs only the "shift towards targets" leg — sliding each volume from
+// its docked position (still overlapping the Init Containers box) out to
+// the service box that consumes it. Volumes are already visible and docked
+// there before this is ever called (each gateway's initDiagram sets them
+// that way immediately, via anime.set, before its own narration sequence
+// even starts) — this used to also fade them in first, but every gateway
+// now needs that initial "visible and docked" state to hold for as long as
+// its own narration takes, which varies per lab, so that fade-in moved out
+// to each gateway's own eager anime.set instead.
+function playVolumeDocking(volumeSelectors, deltas, onComplete) {
+  return anime({
+    targets: volumeSelectors,
+    translateX: (el, i) => deltas[i].x,
+    translateY: (el, i) => deltas[i].y,
+    duration: 900,
+    easing: 'easeOutQuad',
+    complete: onComplete,
+  });
+}
+
+return { SVG_NS, ICONOGRAPHY, createCrawlerElement, createIconElement, DIAGRAM_LOG_MAX_LINES, logDiagramTransition, playVolumeDocking };
+})();
+
+const { createInterpreter } = (function () {
+// Copyright (c) 2026 Charlie Federspiel
+// SPDX-License-Identifier: MIT
+// Descriptor interpreter for anime.js v3 and inline SVG: the shared renderer described by
+// core/descriptor.md section 9. It reads a descriptor (a data-only module) and animates a diagram
+// whose markup already exists, so geometry stays in the SVG.
+//
+//   import anime from '/vendor/animejs/anime.es.js';
+//   import { createCrawlerElement, logDiagramTransition, playVolumeDocking } from '/diagram-shared.js';
+//   import descriptor from './diagram.animation.js';
+//   const run = createInterpreter(descriptor, { anime, createCrawlerElement, logDiagramTransition, playVolumeDocking });
+//   run.start();          // Replay calls run.reset()
+//
+// Dependencies are injected so this file imports nothing and works with any project's helpers.
+// `onEvent(e)` is optional and receives { t, type, ... } for every datum, narration, move and
+// arrival: it is how the test page in ./test/ observes a run.
+//
+// Interaction mode (core/ontology.md rules 17 to 19; descriptor `settings.interactionModes`): 'user-driven' or 'automated'.
+// In automated mode the interpreter presses each armed gesture node on the viewer's behalf: after
+// `settings.interactionModes.simulated.delayMs` it plays `settings.interactionModes.simulated.acknowledge` (a short coloured glow) on the node,
+// then performs the gesture through the same path as a click, so gating, consumption, hints and
+// datums behave exactly as they do for a user. `settings.interactionModes.toggle` puts a switch beside Replay.
+// `env.mode` overrides the descriptor's default (a host decision, e.g. a test URL).
+//
+// Composite crawlers (core/ontology.md, Composite crawler; core/descriptor.md section 3.1): a move or
+// divergence names `asset` (one) or `assets` (two or more, travelling together as one crawler, `spacing`
+// diagram units apart, default 11), optionally in a bounding box via `box: true`). No helper change is
+// needed: each icon is drawn exactly as it would be alone, one call to createCrawlerElement per name.
+//
+// Pace (the descriptor's `settings.paceMultiplier`, overridden by `env.pace`): a factor on every duration and delay. 2 is twice as
+// slow, 0.5 twice as fast. It scales moves, reveals, glows, docking, `after` delays, `repeat` intervals, `delay`
+// conditions, the crawler fade-out and the simulated press, all by the same factor.
+//
+// Local storage (core/ontology.md "Local storage"; core/descriptor.md section 3.2): each node accumulates the
+// assets it holds — added when one arrives there (any channel ending at that node) or a `store` action names
+// it — tracked whether or not the descriptor's `strict` is set (that only affects the validator's check, run
+// before this ever loads). A node's `showLocalStorage` displays its current holdings as small icons, `overlay`
+// centred on the node's own box or `adjacent` in a small bounding box at an offset from it. Storage only grows;
+// nothing is removed on send.
+//
+// What this renderer does NOT do, by design (core/descriptor.md section 5): it doesn't validate
+// lanes, phases or overlays (run the validator first), and it doesn't apply overlay precedence.
+// Crawlers are appended to the <svg> last, so the newest is on top, which is the fallback the
+// ontology gives when the user names no precedence.
+//
+// Element naming: an element's id is `<element>-<diagram-label>` (the descriptor's `diagramLabel`), with `element` written in the descriptor.
+// Class and helper names are the example project's (`diagram-glow`, `diagram-clickable`,
+// `.diagram-hint`, `#diagram-<diagram-label>-log`, `#diagram-<diagram-label>-replay`).
+
+// ---- icons on a box (core/descriptor.md section 3.5) --------------------------------------------------------
+// A node's `icons` stand still along the inside top edge of its box, in a row centered on the box. The box's label
+// (and hint) are shifted down to make room, and must still leave padding under the text. This is the one place
+// the numbers live: the interpreter uses it to draw, and markup/check.mjs uses it to tell an author, before
+// anything runs, that a box is too small. Pure, so it can be tested without a DOM.
+//   box: { x, y, width, height }.  widths: each icon's width at ICON_LAYOUT.size.
+//   texts: the label/hint lines inside the box, each { y (baseline), fontSize }.
+// Returns { icons: [{ cx, cy }], shift (how far every text line moves down), bottomPadding, rowWidth, fits }.
+const ICON_LAYOUT = {
+  size: 24,          // an icon's height in diagram units
+  padTop: 6,         // from the box's inside top edge to the icons
+  gap: 6,            // between icons in the row
+  gapBelow: 4,       // from the icons to the top of the text beneath them
+  padBottom: 6,      // the least that must remain between the text's bottom and the box's bottom
+  padSide: 6,        // the least between the row's ends and the box's sides
+  labelFontSize: 13, // what the label and hint are assumed to measure when the real size isn't known
+  hintFontSize: 10,
+  ascent: 0.8,       // a text line spans y - ascent*fontSize to y + descent*fontSize
+  descent: 0.25,
+};
+function planBoxIcons(box, widths, texts = []) {
+  const L = ICON_LAYOUT;
+  const rowWidth = widths.reduce((a, b) => a + b, 0) + L.gap * Math.max(0, widths.length - 1);
+  let x = box.x + (box.width - rowWidth) / 2;
+  const cy = box.y + L.padTop + L.size / 2;
+  const icons = widths.map((w) => { const c = { cx: x + w / 2, cy }; x += w + L.gap; return c; });
+  let shift = 0, bottomPadding = box.height;
+  if (texts.length) {
+    const top = Math.min(...texts.map((t) => t.y - L.ascent * t.fontSize));
+    shift = Math.max(0, box.y + L.padTop + L.size + L.gapBelow - top);
+    bottomPadding = box.y + box.height - Math.max(...texts.map((t) => t.y + L.descent * t.fontSize + shift));
+  }
+  return { icons, shift, bottomPadding, rowWidth, fits: bottomPadding >= L.padBottom && rowWidth <= box.width - 2 * L.padSide };
+}
+
+// A volume is only about 22 units tall, so its icons don't go along the top edge. The icons and the volume's label
+// form one group, the icons first and the label a few units after them, and that group is centered in the box. The
+// icons are as tall as the box less a little margin (16 on a 22-unit volume), and the box must be wide enough for
+// the whole group.
+//   box: { x, y, width, height }.  widths: each icon's width at `volumeIconSize(box)`.
+//   text: { chars, fontSize } of the label (its width is estimated, as sans-serif text at that size).
+// Returns { size, icons: [{ cx, cy }], textX (the label's center), available, textWidth, fits }.
+const VOLUME_ICON_LAYOUT = {
+  padV: 3,          // above and below the icons
+  padLeft: 4,       // the least between the box's left edge and the group
+  padRight: 4,      // the least between the group and the box's right edge
+  gap: 3,           // between icons, and between the last icon and the label
+  charWidth: 0.54,  // an average character of the label is this many font sizes wide (0.53 to 0.55 measured on the example labels)
+  fontSize: 8.5,    // the label's size in the stylesheet, when the real one isn't known
+};
+const volumeIconSize = (box) => box.height - 2 * VOLUME_ICON_LAYOUT.padV;
+function planVolumeIcons(box, widths, text) {
+  const V = VOLUME_ICON_LAYOUT, size = volumeIconSize(box);
+  const iconsWidth = widths.reduce((a, b) => a + b, 0) + V.gap * Math.max(0, widths.length - 1);
+  const textWidth = text.chars * text.fontSize * V.charWidth;
+  let x = box.x + Math.max(V.padLeft, (box.width - (iconsWidth + V.gap + textWidth)) / 2);
+  const cy = box.y + box.height / 2;
+  const icons = widths.map((w) => { const c = { cx: x + w / 2, cy }; x += w + V.gap; return c; });
+  const available = box.width - V.padLeft - V.padRight - iconsWidth - V.gap; // x is now where the label starts
+  return { size, icons, textX: x + textWidth / 2, available, textWidth, fits: textWidth <= available };
+}
+
+// Draws `types` as static icons inside a volume's <g>, one group with its label, centered in the box. The
+// interpreter calls this for a descriptor volume's `icons`; a hand-written diagram script (one that does not use
+// the interpreter) can call it directly. Returns the plan, or null if the <g> has no <rect> and <text>.
+function placeIconsOnVolume(g, types, createIconElement, name = 'volume') {
+  const rect = g?.querySelector('rect'), label = g?.querySelector('text');
+  if (!rect || !label) { console.warn(`${name} has icons but its <g> has no <rect> and <text>: none drawn`); return null; }
+  const num = (e, a) => parseFloat(e.getAttribute(a));
+  const box = { x: num(rect, 'x'), y: num(rect, 'y'), width: num(rect, 'width'), height: num(rect, 'height') };
+  const icons = types.map((type) => createIconElement(type, { size: volumeIconSize(box) }));
+  const plan = planVolumeIcons(box, icons.map((i) => i.iconWidth ?? volumeIconSize(box)), { chars: (label.textContent || '').length, fontSize: VOLUME_ICON_LAYOUT.fontSize });
+  if (!plan.fits) console.warn(`${name}: its box is too narrow for its icons and label (needs about ${Math.round(plan.textWidth)}, has ${Math.round(plan.available)})`);
+  label.setAttribute('x', String(plan.textX));
+  icons.forEach((icon, i) => {
+    icon.place(plan.icons[i].cx, plan.icons[i].cy);
+    icon.setAttribute('pointer-events', 'none');
+    g.appendChild(icon);
+  });
+  return plan;
+}
+
+function createInterpreter(d, env) {
+  const { anime, createCrawlerElement, createIconElement, logDiagramTransition, playVolumeDocking, onEvent = () => {} } = env;
+  const doc = env.document ?? document;
+  const LABEL = d.diagramLabel;
+  const id = (element) => `#${element}-${LABEL}`;
+  const svgSel = `#diagram-${LABEL} svg`, logSel = `#diagram-${LABEL}-log`;
+
+  const nodes = new Map(d.nodes.map((n) => [n.name, n]));
+  const chans = new Map(d.channels.map((c) => [c.name, c]));
+  const vols = new Map(d.volumes.map((v) => [v.name, v]));
+  const datumBy = new Map(d.datums.map((x) => [x.name, x]));
+  const laneBy = new Map(d.lanes.map((l) => [l.name, l]));
+
+  // every rule, flattened, with the lane and phase of its sequence
+  const rules = d.sequences.flatMap((s) => s.rules.map((r) => ({ lane: s.lane, phase: s.phase, seq: s.name, ...r })));
+
+  // ---- names to selectors and durations ------------------------------------
+  const sel = (name) => { const e = chans.get(name) ?? nodes.get(name); return id(e.element); };
+  const selWithLabel = (name) => { const c = chans.get(name); return c?.label ? [id(c.element), id(c.label.element)] : [sel(name)]; };
+  // What a move, divergence or arrival condition carries: `assets` (a composite, in order) or one `asset`.
+  const assetsOf = (x) => x.assets ?? [x.asset];
+  const assetKey = (x) => assetsOf(x).join('+');
+  // Pace: one factor on every time in the run (2 is twice as slow, 0.5 twice as fast). It multiplies every
+  // duration and delay by the same amount, so relationships between them (two legs of equal length that
+  // finish together) are unchanged. `env.pace` overrides the descriptor's `settings.paceMultiplier`.
+  const S = d.settings ?? {}; // the four run-time switches (core/descriptor.md section 2.1)
+  let PACE = 1;
+  for (const v of [S.paceMultiplier, env.pace]) {
+    if (v === undefined) continue;
+    if (typeof v === 'number' && Number.isFinite(v) && v > 0) PACE = v; else console.warn(`the pace multiplier must be a positive number, got ${JSON.stringify(v)}: ignored`);
+  }
+  const scaled = (ms) => Math.round(ms * PACE);
+  // Every time value from the descriptor goes through here, so pace is applied once and in one place.
+  const dur = (v, fallback) => {
+    if (v === undefined) return scaled(fallback);
+    if (typeof v === 'number') return scaled(v);
+    const named = d.durations[v.slice(1)];
+    if (typeof named === 'number') return scaled(named);
+    return scaled(chans.get(named.link.replace('channel:', '')).duration);
+  };
+  const REVEAL = () => dur('@reveal', 700), ACK = () => dur('@acknowledge', 700);
+
+  // ---- run state (everything Reset has to return to its start) ---------------
+  let gen = 0;
+  let t0 = 0;
+  let timers = new Set();
+  let satisfied, pending, leaves, lanes;
+  const M = S.interactionModes ?? { default: 'user-driven', toggle: false };
+  let mode = env.mode ?? M.default ?? 'user-driven';
+  if (mode === 'automated' && !M.simulated) { console.warn('automated mode needs settings.interactionModes.simulated: staying user-driven'); mode = 'user-driven'; }
+  let simPending = new Map(), simDone = new Set(), pressAnims = new Set(); // simulated gestures: scheduled, already performed, and in progress
+  const emit = (type, data) => onEvent({ t: Math.round(performance.now() - t0), type, ...data });
+  // every deferred behavior carries the generation it started in and stops if Reset has happened
+  const later = (ms, fn) => { const g = gen; const h = setTimeout(() => { timers.delete(h); if (g === gen) fn(); }, ms); timers.add(h); };
+  const guard = (fn) => { const g = gen; return (...a) => { if (g === gen) return fn(...a); }; };
+
+  // ---- conditions ----------------------------------------------------------
+  const leafKey = (c, datum) =>
+    c.arrival ? `arrival:${c.arrival.channel}/${c.arrival.direction}/${assetKey(c.arrival)}`
+      : c.gesture !== undefined ? `gesture:${c.gesture}`
+        : c.channel !== undefined ? `authenticated:${c.channel}`
+          : c.completed !== undefined ? `completed:${c.completed}`
+            : c.delay !== undefined ? `delay:${datum}`
+              : c.start ? 'start' : null;
+  const evalCond = (c, datum) => {
+    if (!c) return true;
+    if (c.all) return c.all.every((x) => evalCond(x, datum));
+    if (c.any) return c.any.some((x) => evalCond(x, datum));
+    if (c.datum !== undefined) return satisfied.has(c.datum);
+    return leaves.has(leafKey(c, datum));
+  };
+  const collect = (c, out = []) => { if (!c) return out; if (c.all) c.all.forEach((x) => collect(x, out)); else if (c.any) c.any.forEach((x) => collect(x, out)); else out.push(c); return out; };
+
+  // ---- datums ---------------------------------------------------------------
+  // A datum is satisfied when its condition holds, plays its closing acknowledgement, and only when
+  // that completes is it "closed": guards see it as true and the rules that react to it fire.
+  function checkDatums() {
+    for (const x of d.datums) {
+      if (satisfied.has(x.name) || pending.has(x.name) || !evalCond(x.when, x.name)) continue;
+      pending.add(x.name);
+      emit('datum-satisfied', { datum: x.name });
+      const close = guard(() => {
+        satisfied.add(x.name); pending.delete(x.name);
+        if (x.narrate) narrate(x.narrate);
+        emit('datum', { datum: x.name });
+        onDatum(x.name);
+      });
+      if (x.acknowledge) glow(x.acknowledge.targets, dur(x.acknowledge.duration, ACK()), close); else close();
+    }
+  }
+
+  function onDatum(name) {
+    const active = new Set(); // lane/phase pairs whose rules may fire: the phase just exited and the one entered
+    for (const l of d.lanes) {
+      const st = lanes[l.name];
+      if (!st.entered && l.entry.datum === name) enterLane(l);
+      if (!st.entered) continue;
+      const ph = l.phases[st.phase];
+      if (ph.exit === name) { active.add(`${l.name}/${ph.name}`); if (st.phase < l.phases.length - 1) { st.phase++; st.consumed = new Set(); } }
+      active.add(`${l.name}/${l.phases[st.phase].name}`);
+    }
+    for (const r of rules) if (r.on.datum === name && active.has(`${r.lane}/${r.phase}`)) runRule(r);
+    checkDatums(); refreshClickable();
+  }
+
+  // ---- lanes and phases -----------------------------------------------------
+  function enterLane(l) {
+    const st = lanes[l.name]; st.entered = true; st.phase = 0; st.consumed = new Set();
+    emit('lane-enter', { lane: l.name });
+    // a `delay` condition is measured from the start of the lane whose phase it ends
+    for (const p of l.phases) {
+      const x = p.exit && datumBy.get(p.exit);
+      for (const c of collect(x?.when)) if (c.delay !== undefined) later(scaled(c.delay), () => { leaves.add(`delay:${x.name}`); checkDatums(); });
+    }
+  }
+
+  // ---- gestures --------------------------------------------------------------
+  const armedNow = (nodeName) => d.lanes.flatMap((l) => {
+    const st = lanes[l.name]; if (!st.entered) return [];
+    const p = l.phases[st.phase];
+    // a user-paced step is consumed by its click; an open-ended phase can be clicked again and again
+    return (p.arms || []).includes(nodeName) && (p.timebox === 'open-ended' || !st.consumed.has(p.name)) ? [{ l, p, st }] : [];
+  });
+  function refreshClickable() {
+    for (const n of d.nodes) if (n.gesture) doc.querySelector(id(n.element))?.classList.toggle('diagram-clickable', armedNow(n.name).length > 0);
+    scheduleSimulated();
+  }
+  function onClick(nodeName, by = 'user') {
+    for (const { l, p, st } of armedNow(nodeName)) {
+      st.consumed.add(p.name);
+      emit('gesture', { node: nodeName, lane: l.name, phase: p.name, by });
+      leaves.add(`gesture:${nodeName}`);
+      for (const r of rules) if (r.lane === l.name && r.phase === p.name && r.on.gesture === nodeName) runRule(r);
+    }
+    checkDatums(); refreshClickable();
+  }
+
+  // ---- interaction mode ------------------------------------------------------
+  // Automated mode performs each armed gesture for the viewer. It is the same trigger (rule 17): press() ends in onClick().
+  function scheduleSimulated() {
+    if (mode !== 'automated') return;
+    for (const n of d.nodes) {
+      if (!n.gesture) continue;
+      for (const { l, p } of armedNow(n.name)) {
+        const key = `${n.name}|${l.name}/${p.name}`;
+        if (simDone.has(key) || simPending.has(key)) continue;
+        const g = gen;
+        const h = setTimeout(() => { simPending.delete(key); if (g === gen) press(n, l, p, key); }, scaled(M.simulated.delayMs));
+        simPending.set(key, h);
+      }
+    }
+  }
+  // The press: a short glow on the node, then the gesture, unless it stopped being armed meanwhile
+  // (the viewer clicked first, the mode changed, or Reset).
+  function press(n, l, p, key) {
+    const stillArmed = () => mode === 'automated' && armedNow(n.name).some((x) => x.l === l && x.p === p);
+    if (!stillArmed()) return;
+    const g = gen, el = doc.querySelector(id(n.element)), { color } = M.simulated.acknowledge, duration = scaled(M.simulated.acknowledge.durationMs);
+    const shadow = `drop-shadow(0 0 3px ${color}) drop-shadow(0 0 8px ${color})`;
+    emit('press', { node: n.name });
+    const a = el.animate([{ filter: 'none' }, { filter: shadow, offset: 0.4 }, { filter: 'none' }], { duration, easing: 'ease-out' });
+    pressAnims.add(a);
+    a.onfinish = () => {
+      pressAnims.delete(a);
+      if (g !== gen) return;
+      if (stillArmed()) { simDone.add(key); onClick(n.name, 'simulated'); }
+    };
+  }
+  function cancelSimulated() { for (const h of simPending.values()) clearTimeout(h); simPending = new Map(); for (const a of pressAnims) a.cancel(); pressAnims = new Set(); }
+  function setMode(next) {
+    if (!M.toggle || next === mode || !['user-driven', 'automated'].includes(next) || (next === 'automated' && !M.simulated)) return false;
+    mode = next; emit('mode', { mode });
+    if (mode === 'user-driven') cancelSimulated(); else scheduleSimulated();
+    if (toggleBox) toggleBox.checked = mode === 'automated';
+    return true;
+  }
+
+  // ---- rules and actions -----------------------------------------------------
+  function runRule(r) {
+    if (r.when && !evalCond(r.when)) return; // a guard
+    run(r.do, 0, r.lane);
+  }
+  // Actions run in order. reveal, hide, acknowledge and dock block until they finish. narrate and hint
+  // are instant. A move starts and doesn't block: what follows a move is a rule triggered by its arrival.
+  // `after` delays an action from the moment the previous one finished.
+  function run(list, i, lane, done) {
+    if (i >= list.length) { if (done) done(); return; }
+    const a = list[i], next = guard(() => run(list, i + 1, lane, done));
+    const go = () => exec(a, lane, next);
+    a.after !== undefined ? later(dur(a.after), go) : go();
+  }
+  function exec(a, lane, next) {
+    if (a.narrate !== undefined) { narrate(a.narrate); next(); }
+    else if (a.hint) { setHint(a.hint.node, a.hint.text); next(); }
+    else if (a.reveal) reveal(a.reveal, next);
+    else if (a.hide) fade(a.hide, dur(a.duration, 600), next);
+    else if (a.acknowledge) glow(a.acknowledge.targets, dur(a.acknowledge.duration, ACK()), next);
+    else if (a.move) { sendBead(a.move.channel, a.move.direction, assetsOf(a.move), lane, a.move.duration, a.move.box, a.move.spacing); next(); }
+    else if (a.dock) dock(a, next);
+    else if (a.divergence) { for (const b of a.divergence.branches) sendBead(b.channel, b.direction, assetsOf(a.divergence), lane, b.duration, a.divergence.box, a.divergence.spacing); next(); }
+    // Local storage (core/descriptor.md section 3.2): an instant fact, not an animation.
+    else if (a.store) { storeAt(a.store.at, assetsOf(a.store)); next(); }
+    else if (a.repeat) {
+      const g = gen, tick = () => { if (g === gen) run(a.repeat.do, 0, lane); };
+      tick(); const h = setInterval(tick, dur(a.repeat.every)); timers.add(h); next();
+    } else next();
+  }
+
+  const narrate = (text) => { logDiagramTransition(logSel, text); emit('narrate', { text }); };
+  const setHint = (node, text) => { const el = doc.querySelector(`${id(nodes.get(node).element)} .diagram-hint`); if (el) el.textContent = text; };
+
+  function reveal(names, done) {
+    const targets = names.flatMap((n) => (chans.has(n) ? selWithLabel(n) : [sel(n)]));
+    anime.remove(targets);
+    anime({ targets, opacity: [0, 1], duration: REVEAL(), easing: 'easeOutQuad', complete: guard(done) });
+  }
+  function fade(names, duration, done) {
+    const targets = names.map(sel);
+    anime.remove(targets);
+    anime({ targets, opacity: [1, 0], duration, easing: 'easeOutQuad', complete: guard(done) });
+  }
+  // The orange glow: an outline pulse on a box, a line or any stroked element. All targets pulse together
+  // and `done` runs once, when they finish.
+  function glow(names, duration, done) {
+    const targets = names.map(sel);
+    for (const s of targets) { anime.remove(s); doc.querySelector(s).classList.add('diagram-glow'); }
+    anime({
+      targets, stroke: ['#999', '#ff9f1c', '#999'], strokeWidth: [1.5, 3, 1.5], duration, easing: 'easeOutQuad',
+      complete: guard(() => {
+        for (const s of targets) doc.querySelector(s).classList.remove('diagram-glow');
+        // A channel's authenticated state (core/ontology.md, Channel): this glow completing sets it true, for
+        // any target that's a channel declaring `authenticated`. Nothing reacts to it unless a datum's `when`
+        // names it (core/descriptor.md section 2) — declaring it doesn't gate anything by itself.
+        let authChanged = false;
+        for (const n of names) { const c = chans.get(n); if (c?.authenticated !== undefined && !leaves.has(`authenticated:${n}`)) { leaves.add(`authenticated:${n}`); authChanged = true; } }
+        if (authChanged) checkDatums();
+        done();
+      }),
+    });
+  }
+  function dock(a, done) {
+    const names = a.dock, deltas = names.map((n) => vols.get(n).offset);
+    playVolumeDocking(names.map((n) => id(vols.get(n).element)), deltas, guard(() => {
+      if (a.name) { leaves.add(`completed:${a.name}`); emit('completed', { name: a.name }); }
+      checkDatums(); done();
+    }), dur(a.duration, 900)); // the descriptor's duration; a helper that ignores a fourth argument keeps its own
+  }
+
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  // One icon per asset, `spacing` diagram units apart, centred on (0, 0). Shared by a moving composite
+  // crawler and the stationary local-storage display: both are just "a cluster of icons".
+  function layoutIcons(assetList, spacing) {
+    const start = -((assetList.length - 1) * spacing) / 2;
+    return assetList.map((type, i) => {
+      const el = createCrawlerElement(type);
+      el.classList.remove('diagram-crawler'); // the group is the crawler (or the display); sub-icons are its parts
+      el.setAttribute('transform', `translate(${start + i * spacing}, 0)`);
+      return el;
+    });
+  }
+  // A light rect sized to enclose `count` icons `spacing` apart, centred on (0, 0).
+  function clusterBox(count, spacing, pad = 6) {
+    const start = -((count - 1) * spacing) / 2, w = (count - 1) * spacing + 2 * pad, h = 2 * pad + 8;
+    const rect = doc.createElementNS(SVGNS, 'rect');
+    rect.setAttribute('class', 'diagram-crawler-box');
+    rect.setAttribute('x', String(start - pad)); rect.setAttribute('y', String(-h / 2));
+    rect.setAttribute('width', String(w)); rect.setAttribute('height', String(h)); rect.setAttribute('rx', '3');
+    return rect;
+  }
+  // A single asset is drawn exactly as before: createCrawlerElement's own element, unwrapped. A composite
+  // (two or more) is a small <g> holding one icon per asset, that moves as one unit — the same way this
+  // renderer already moves a compound icon (a lock-and-key drawn as one <g>). `box` adds the cluster box.
+  function buildCrawler(assetList, box, spacing = 11) {
+    if (assetList.length === 1) return createCrawlerElement(assetList[0]);
+    const group = doc.createElementNS(SVGNS, 'g');
+    group.setAttribute('class', 'diagram-crawler diagram-crawler-composite');
+    group.style.opacity = 1;
+    if (box) group.appendChild(clusterBox(assetList.length, spacing));
+    layoutIcons(assetList, spacing).forEach((el) => group.appendChild(el));
+    return group;
+  }
+  function sendBead(channel, direction, assetList, lane, duration, box, spacing) {
+    const g = gen, c = chans.get(channel), path = id(c.element);
+    const bead = buildCrawler(assetList, box, spacing);
+    doc.querySelector(svgSel).appendChild(bead);
+    const p = anime.path(path);
+    emit('move', { channel, direction, assets: assetList, lane });
+    anime({
+      targets: bead, translateX: p('x'), translateY: p('y'), easing: 'linear', duration: dur(duration, c.duration),
+      direction: direction === 'forward' ? 'normal' : 'reverse',
+      complete: () => {
+        if (g !== gen) { bead.remove(); return; }
+        anime({ targets: bead, opacity: [1, 0], duration: scaled(350), easing: 'easeOutQuad', complete: () => bead.remove() });
+        arrived(channel, direction, assetList, lane);
+      },
+    });
+  }
+  // An arrival fires the datums that wait for it (from any lane) and the rules that wait for it in the
+  // lane that sent it: two lanes can send the same asset(s) on the same channel without colliding.
+  function arrived(channel, direction, assetList, lane) {
+    emit('arrival', { channel, direction, assets: assetList, lane });
+    const key = assetList.join('+');
+    leaves.add(`arrival:${channel}/${direction}/${key}`);
+    const c = chans.get(channel);
+    storeAt(direction === 'forward' ? c.b : c.a, assetList); // "received from another channel"
+    for (const r of rules) {
+      const t = r.on.arrival;
+      if (t && r.lane === lane && t.channel === channel && t.direction === direction && assetKey(t) === key) runRule(r);
+    }
+    checkDatums();
+  }
+
+  // ---- local storage (core/descriptor.md section 3.2) ------------------------
+  // `storage`: node name -> Set of assets it holds (tracked regardless of `strict`, and of display).
+  // `storageGroups`: node name -> its display <g>, created and positioned once its node first gets something
+  // worth showing, then just repopulated. Position is measured from the node's own box, which this renderer
+  // never moves, so it's safe to cache.
+  let storage = {}, storageGroups = {};
+  function storeAt(nodeName, list) {
+    if (!nodeName || !list?.length) return;
+    const s = (storage[nodeName] ||= new Set());
+    let changed = false;
+    for (const a of list) if (!s.has(a)) { s.add(a); changed = true; }
+    if (changed) refreshStorageDisplay(nodeName);
+  }
+  function refreshStorageDisplay(nodeName) {
+    const n = nodes.get(nodeName), cfg = n?.showLocalStorage;
+    if (!cfg) return; // tracked either way; only shown when the descriptor asks
+    let group = storageGroups[nodeName];
+    if (!group) {
+      group = doc.createElementNS(SVGNS, 'g');
+      group.setAttribute('class', `diagram-storage-display diagram-storage-${cfg.position}`);
+      doc.querySelector(svgSel).appendChild(group);
+      const box = doc.querySelector(id(n.element)).getBBox();
+      const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+      const x = cfg.position === 'adjacent' ? cx + cfg.offset.x : cx;
+      const y = cfg.position === 'adjacent' ? cy + cfg.offset.y : cy;
+      group.setAttribute('transform', `translate(${x}, ${y})`);
+      storageGroups[nodeName] = group;
+    }
+    while (group.firstChild) group.removeChild(group.firstChild);
+    const list = [...(storage[nodeName] ?? [])];
+    if (!list.length) return; // nothing to show (yet)
+    if (cfg.position === 'adjacent') group.appendChild(clusterBox(list.length, 11));
+    layoutIcons(list, 11).forEach((el) => group.appendChild(el));
+  }
+
+  // ---- attribution metadata (core/descriptor.md section 3.3) -----------------------------
+  // Attribution to the skill and, optionally, the developer. Its box is a zone (no members) named by
+  // `settings.attributionMetadata.zone`; the credit lines are injected here. The author name is only ever `settings.attributionMetadata.author` —
+  // the agent authoring the descriptor states it explicitly (core/ontology.md section E, explicit intent);
+  // the interpreter does no host-environment interpolation to fill it in.
+  let attributionGroup = null;
+  function startAttribution() {
+    const w = S.attributionMetadata;
+    if (!w) return;
+    const zone = d.zones.find((z) => z.name === w.zone);
+    const rect = doc.querySelector(id(zone.element));
+    const x = parseFloat(rect.getAttribute('x')), y = parseFloat(rect.getAttribute('y'));
+    const width = parseFloat(rect.getAttribute('width')), height = parseFloat(rect.getAttribute('height'));
+    const author = w.author;
+    const lines = [];
+    // "Built with Claude and the animation-building-skill": Claude authors within a fixed, developer-defined format and rule set
+    // (the ontology, the validator, this interpreter's own contract) — not a free-form "AI-generated"
+    // claim, since the process and its constraints are the skill's, not the model's own invention.
+    if (w.repo !== false) lines.push({ text: 'Built with Claude and the animation-building-skill', href: 'https://github.com/geekdotdev/animation-building-skill' });
+    if (author) lines.push({ text: `Authored By: ${author}`, href: w.website });
+    attributionGroup = doc.createElementNS(SVGNS, 'g');
+    attributionGroup.setAttribute('class', 'diagram-watermark');
+    const lineHeight = 12, top = y + height / 2 - ((lines.length - 1) * lineHeight) / 2;
+    lines.forEach((ln, i) => {
+      const text = doc.createElementNS(SVGNS, 'text');
+      text.setAttribute('class', 'diagram-watermark-text');
+      text.setAttribute('x', String(x + width / 2));
+      text.setAttribute('y', String(top + i * lineHeight));
+      text.setAttribute('text-anchor', 'middle');
+      text.setAttribute('dominant-baseline', 'central');
+      text.textContent = ln.text;
+      if (ln.href) {
+        const a = doc.createElementNS(SVGNS, 'a');
+        a.setAttributeNS('http://www.w3.org/1999/xlink', 'href', ln.href);
+        a.setAttribute('href', ln.href);
+        a.appendChild(text);
+        attributionGroup.appendChild(a);
+      } else attributionGroup.appendChild(text);
+    });
+    rect.parentNode.insertBefore(attributionGroup, rect.nextSibling); // paint order: right after its own box
+    // Permanently static (ontology rule 25): position never changes; only opacity ever animates, once.
+    if (typeof w.fadeAfterSeconds === 'number') {
+      const g = gen;
+      later(scaled(w.fadeAfterSeconds * 1000), () => {
+        anime.remove([rect, attributionGroup]);
+        anime({ targets: [rect, attributionGroup], opacity: [1, 0], duration: scaled(600), easing: 'easeOutQuad' });
+      });
+    }
+  }
+
+  // ---- icons on a box (core/descriptor.md section 3.5) ---------------------------------------------------------
+  // Drawn once, here, because they are static: no crawler class, so Reset leaves them. The geometry comes from the
+  // SVG (the box's rect, the label's position) and the rules from planBoxIcons above.
+  function placeNodeIcons() {
+    for (const n of d.nodes) {
+      if (!n.icons?.length) continue;
+      if (typeof createIconElement !== 'function') { console.warn(`node ${n.name} has icons but the helpers have no createIconElement: no icons drawn`); return; }
+      const el = doc.querySelector(id(n.element));
+      const rect = el?.tagName === 'rect' ? el : el?.querySelector('rect');
+      if (!rect) { console.warn(`node ${n.name} has icons but no box <rect> was found: none drawn`); continue; }
+      const num = (e, a) => parseFloat(e.getAttribute(a));
+      const box = { x: num(rect, 'x'), y: num(rect, 'y'), width: num(rect, 'width'), height: num(rect, 'height') };
+      const lines = [...doc.querySelectorAll(`${svgSel} text.diagram-label, ${svgSel} text.diagram-hint`)]
+        .filter((t) => { const tx = num(t, 'x'), ty = num(t, 'y'); return tx >= box.x && tx <= box.x + box.width && ty >= box.y && ty <= box.y + box.height; });
+      const icons = n.icons.map((type) => createIconElement(type, { size: ICON_LAYOUT.size }));
+      const plan = planBoxIcons(box, icons.map((i) => i.iconWidth ?? ICON_LAYOUT.size),
+        lines.map((t) => ({ y: num(t, 'y'), fontSize: t.classList.contains('diagram-hint') ? ICON_LAYOUT.hintFontSize : ICON_LAYOUT.labelFontSize })));
+      if (!plan.fits) console.warn(`node ${n.name}: its box is too small for its icons and label (${Math.round(plan.bottomPadding)} units left under the text, ${Math.round(plan.rowWidth)} wide row in ${box.width})`);
+      for (const t of lines) t.setAttribute('y', String(num(t, 'y') + plan.shift));
+      // paint order: just above the box, below its text and everything drawn after it
+      let anchor = rect;
+      icons.forEach((icon, i) => {
+        icon.place(plan.icons[i].cx, plan.icons[i].cy);
+        icon.setAttribute('pointer-events', 'none');
+        icon.setAttribute('data-icon-of', n.name);
+        anchor.parentNode.insertBefore(icon, anchor.nextSibling);
+        anchor = icon;
+      });
+    }
+  }
+
+  // Icons on a volume (core/descriptor.md section 3.5): the icons and the label form one group, centered in the box.
+  // They are children of the volume's <g>, so docking carries them along.
+  function placeVolumeIcons() {
+    for (const v of d.volumes) {
+      if (!v.icons?.length) continue;
+      if (typeof createIconElement !== 'function') { console.warn(`volume ${v.name} has icons but the helpers have no createIconElement: no icons drawn`); return; }
+      placeIconsOnVolume(doc.querySelector(id(v.element)), v.icons, createIconElement, `volume ${v.name}`);
+    }
+  }
+
+  // ---- grid layer (core/descriptor.md section 3.4) ------------------------------------
+  // An authoring aid, not part of the diagram: `settings.gridLayer: { enabled: true, stepUserUnits: 50 }` draws a line every `stepUserUnits`
+  // user units across the whole canvas, numbered with the user-space coordinate (so a number read off the
+  // drawing is the number to write in the SVG). The origin is the canvas's native one: the numbers are the
+  // viewBox's own coordinates, so a viewBox that starts at 0,0 has its 0 at the top-left corner, and one
+  // with a negative min-x or min-y shows negative numbers. Column numbers sit just inside the top edge, row
+  // numbers just inside the left edge. Drawn once, ignored by the pointer, and above the diagram's boxes but
+  // below every crawler (crawlers are appended later). Turn it off (`enabled: false`, or delete `gridLayer`)
+  // before exporting; the exporter warns if it is still on.
+  function drawGrid() {
+    const g = S.gridLayer;
+    if (!g || g.enabled !== true) return;
+    const svg = doc.querySelector(svgSel);
+    if (!svg) return;
+    const vb = (svg.getAttribute('viewBox') ?? '').trim().split(/[\s,]+/).map(Number);
+    const [minX, minY, w, h] = vb.length === 4 && vb.every(Number.isFinite) ? vb : [0, 0, parseFloat(svg.getAttribute('width')) || 0, parseFloat(svg.getAttribute('height')) || 0];
+    if (!(w > 0 && h > 0)) { console.warn('gridLayer is enabled but the svg has no viewBox or width/height: no grid drawn'); return; }
+    const step = g.stepUserUnits ?? 50;
+    const group = doc.createElementNS(SVGNS, 'g');
+    group.setAttribute('class', 'diagram-grid');
+    group.setAttribute('pointer-events', 'none');
+    const line = (x1, y1, x2, y2, major) => {
+      const l = doc.createElementNS(SVGNS, 'line');
+      l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', x2); l.setAttribute('y2', y2);
+      l.setAttribute('stroke', '#d33'); l.setAttribute('stroke-width', major ? '0.6' : '0.4'); l.setAttribute('stroke-opacity', major ? '0.5' : '0.3');
+      group.appendChild(l);
+    };
+    const label = (x, y, text) => {
+      const t = doc.createElementNS(SVGNS, 'text');
+      t.setAttribute('x', x); t.setAttribute('y', y);
+      t.setAttribute('font-size', '8'); t.setAttribute('font-family', 'sans-serif'); t.setAttribute('fill', '#c00');
+      t.textContent = String(text);
+      group.appendChild(t);
+    };
+    const first = (min) => Math.ceil(min / step) * step;
+    for (let x = first(minX); x <= minX + w; x += step) {
+      line(x, minY, x, minY + h, x % (step * 2) === 0);
+      label(x + 2, minY + 8, x);
+    }
+    for (let y = first(minY); y <= minY + h; y += step) {
+      line(minX, y, minX + w, y, y % (step * 2) === 0);
+      if (y !== minY) label(minX + 2, y - 2, y);
+    }
+    svg.appendChild(group);
+  }
+
+  // ---- start and reset -------------------------------------------------------
+  function initial() {
+    gen++; // invalidate everything pending BEFORE touching state (core/descriptor.md 9.7)
+    t0 = performance.now();
+    cancelSimulated(); simDone = new Set();
+    satisfied = new Set(); pending = new Set(); leaves = new Set();
+    lanes = Object.fromEntries(d.lanes.map((l) => [l.name, { entered: false, phase: 0, consumed: new Set() }]));
+    for (const g of Object.values(storageGroups)) g.remove();
+    storage = {}; storageGroups = {};
+    if (attributionGroup) { attributionGroup.remove(); attributionGroup = null; }
+  }
+  function start() {
+    initial();
+    // volumes are docked with their source from the first frame
+    anime.set(d.volumes.map((v) => id(v.element)), { scale: 1, opacity: 1, translateX: 0, translateY: 0 });
+    for (const n of d.nodes) if (n.hint !== undefined) setHint(n.name, n.hint);
+    for (const l of d.lanes) if (l.entry.start) {
+      enterLane(l);
+      for (const r of rules) if (r.lane === l.name && r.phase === l.phases[0].name && r.on.start) runRule(r);
+    }
+    refreshClickable();
+    checkDatums();
+    startAttribution();
+  }
+  function reset() {
+    gen++;
+    for (const h of timers) { clearTimeout(h); clearInterval(h); }
+    timers = new Set();
+    doc.querySelectorAll(`${svgSel} .diagram-crawler`).forEach((b) => { anime.remove(b); b.remove(); });
+    // everything the run can have changed: lines, labels, boxes, volumes, groups, glows, hints, the log
+    const all = [...d.nodes.map((n) => id(n.element)), ...d.channels.flatMap((c) => selWithLabel(c.name)), ...d.volumes.map((v) => id(v.element)), ...d.zones.map((z) => id(z.element))];
+    for (const s of all) anime.remove(s);
+    // permanently static, but a fade can still leave it at opacity 0: Reset returns it to visible
+    if (S.attributionMetadata) { const w = d.zones.find((z) => z.name === S.attributionMetadata.zone); if (w) doc.querySelector(id(w.element)).style.opacity = ''; }
+    for (const c of d.channels) for (const s of selWithLabel(c.name)) { const el = doc.querySelector(s); if (c.visibility === 'hidden') el.style.opacity = ''; el.classList.remove('diagram-glow'); el.style.stroke = ''; el.style.strokeWidth = ''; }
+    for (const n of d.nodes) { const el = doc.querySelector(id(n.element)); el.classList.remove('diagram-glow', 'diagram-clickable'); el.style.stroke = ''; el.style.strokeWidth = ''; if (n.group) anime.set(id(n.element), { opacity: 1 }); }
+    doc.querySelector(logSel).innerHTML = '';
+    start();
+  }
+
+  // ---- wiring (once) ---------------------------------------------------------
+  for (const n of d.nodes) if (n.gesture) doc.querySelector(id(n.element)).addEventListener('click', () => onClick(n.name));
+  doc.getElementById(`diagram-${LABEL}-replay`)?.addEventListener('click', reset);
+  placeNodeIcons();
+  placeVolumeIcons();
+  drawGrid();
+  // the mode toggle, beside Replay, only when the descriptor allows the viewer to switch
+  let toggleBox = null;
+  if (M.toggle) {
+    const footer = doc.querySelector(`#diagram-${LABEL} .diagram-footer`);
+    if (!footer) console.warn('settings.interactionModes.toggle is set but the diagram has no .diagram-footer: no toggle shown');
+    else {
+      const label = doc.createElement('label');
+      label.className = 'diagram-mode-toggle';
+      label.style.cssText = 'margin-right:1rem;font-size:0.9rem;cursor:pointer;user-select:none';
+      label.innerHTML = '<input type="checkbox"> Automated';
+      toggleBox = label.querySelector('input'); toggleBox.checked = mode === 'automated';
+      toggleBox.addEventListener('change', () => { if (!setMode(toggleBox.checked ? 'automated' : 'user-driven')) toggleBox.checked = mode === 'automated'; });
+      footer.insertBefore(label, footer.firstChild);
+    }
+  }
+
+  return { start, reset, mode: () => mode, setMode, pace: () => PACE, state: () => ({ gen, satisfied: [...satisfied], lanes: JSON.parse(JSON.stringify(lanes)) }) };
+}
+
+return { createInterpreter };
+})();
+
+const descriptor = {"version":1,"diagramLabel":"callout-pop-zero-permission-uma","title":"Auth-Callout: BFF-Initiated SPA Login, PoP Zero Permission (UMA)","settings":{"paceMultiplier":1,"interactionModes":{"default":"user-driven","toggle":true,"simulated":{"delayMs":800,"acknowledge":{"color":"#1e88e5","durationMs":400}}},"attributionMetadata":{"zone":"credits","repo":true,"author":"Charlie Federspiel","fadeAfterSeconds":8}},"nodes":[{"name":"keycloak","element":"dg-box-keycloak","label":"Keycloak"},{"name":"auth-callout","element":"dg-box-authcallout","label":"auth-callout"},{"name":"signing-service","element":"dg-box-signingservice","label":"dpop-zero-permission-user-signing-service"},{"name":"spa-server","element":"dg-box-spa","label":"spa-server"},{"name":"broker","element":"dg-box-broker","label":"NATS Broker"},{"name":"logging-clients","element":"dg-box-loggingclients","label":"logging-clients"},{"name":"browser","element":"dg-node-browser","label":"Web Browser","gesture":true,"hint":"Click to request login form"},{"name":"init-containers","element":"dg-init-containers","label":"Init Containers","group":true}],"channels":[{"name":"broker-browser","element":"dg-line","a":"broker","b":"browser","duration":1300,"visibility":"hidden","authenticated":false,"authenticatedBy":"browser-authenticated"},{"name":"spa-browser","element":"dg-line-browser","a":"spa-server","b":"browser","duration":900,"visibility":"hidden"},{"name":"broker-logging","element":"dg-line-loggingclient","a":"broker","b":"logging-clients","duration":1200,"visibility":"hidden","authenticated":false,"authenticatedBy":"logging-client-authenticated"},{"name":"browser-keycloak","element":"dg-line-keycloak","a":"browser","b":"keycloak","duration":1800,"visibility":"hidden"},{"name":"spa-keycloak","element":"dg-line-spakeycloak","a":"spa-server","b":"keycloak","duration":1600,"visibility":"hidden"},{"name":"broker-auth-callout","element":"dg-line-authcallout","a":"broker","b":"auth-callout","duration":800,"visibility":"hidden","authenticated":false,"authenticatedBy":"auth-callout-authenticated"},{"name":"spa-signing","element":"dg-line-signingservice","a":"spa-server","b":"signing-service","duration":800,"visibility":"hidden","style":"mtls","label":{"element":"dg-line-signingservice-label","text":"mTLS"}},{"name":"signing-keycloak","element":"dg-line-signingkeycloak","a":"signing-service","b":"keycloak","duration":700,"visibility":"hidden"}],"zones":[{"name":"private-network","element":"dg-zone-privatenet","label":"Private network","members":{"nodes":["auth-callout","signing-service"],"volumes":["auth-signing-key","scoped-signing"]},"padding":{"left":16,"top":26,"right":16,"bottom":15}},{"name":"credits","element":"dg-zone-credits","label":"Credits","members":{"nodes":[],"volumes":[]},"padding":{"left":0,"top":0,"right":0,"bottom":0}}],"volumes":[{"name":"opjwt","element":"dg-vol-opjwt","label":"operator jwt","consumer":"broker","offset":{"x":442,"y":-108}},{"name":"scoped-signing","element":"dg-vol-creds","label":"scoped-zero-perm-signing","consumer":"signing-service","offset":{"x":69,"y":-119}},{"name":"user-creds","element":"dg-vol-creds2","label":"nats-user-creds","consumer":"logging-clients","offset":{"x":549,"y":-104}},{"name":"auth-signing-key","element":"dg-vol-authkey","label":"AUTH account signing key","consumer":"auth-callout","offset":{"x":43,"y":-164},"icons":["authAccountPrivateKeyHalf"]},{"name":"auth-signing-pub-key","element":"dg-vol-authpubkey","label":"AUTH account signing JWT","consumer":"broker","offset":{"x":409,"y":-140},"icons":["authAccountPublicKeyHalf"]}],"eventLog":{"element":"log"},"durations":{"handshakeLeg":{"link":"channel:broker-logging"},"reveal":700,"acknowledge":700,"dock":900,"narration":2000,"initFadeDelay":2000,"initFade":600,"traffic":3000},"datums":[{"name":"init-container-completed","label":"Init container completed","when":{"delay":12000}},{"name":"all-services-ready","label":"All services are ready","when":{"completed":"dock-volumes"},"acknowledge":{"targets":["broker","spa-server","logging-clients","auth-callout","signing-service"],"duration":"@acknowledge"},"narrate":"All services are ready."},{"name":"logging-client-authenticated","label":"Logging client is NATS authenticated","when":{"arrival":{"channel":"broker-logging","direction":"forward","asset":"natsOk"}},"acknowledge":{"targets":["broker-logging"],"duration":"@acknowledge"},"narrate":"Logging client is NATS authenticated and starts sending payloads"},{"name":"auth-callout-authenticated","label":"auth-callout is NATS authenticated","when":{"arrival":{"channel":"broker-auth-callout","direction":"forward","asset":"natsOk"}},"acknowledge":{"targets":["broker-auth-callout"],"duration":"@acknowledge"},"narrate":"auth-callout is NATS authenticated and ready to serve authorization requests"},{"name":"login-page-served","label":"Login page served","when":{"arrival":{"channel":"browser-keycloak","direction":"return","asset":"pageServe"}}},{"name":"oidc-authenticated","label":"OIDC authenticated","when":{"arrival":{"channel":"spa-browser","direction":"forward","asset":"appRedirect"}},"acknowledge":{"targets":["browser-keycloak"],"duration":"@acknowledge"}},{"name":"zero-permission-jwt-held","label":"Browser holds a zero-permission JWT","when":{"arrival":{"channel":"spa-browser","direction":"forward","asset":"zpJwtWithRpt"}},"narrate":"Browser now holds a zero-permission NATS user JWT for its own key, carrying both the OIDC access token and a UMA RPT for the requested subject"},{"name":"browser-authenticated","label":"Browser is NATS authenticated","when":{"arrival":{"channel":"broker-browser","direction":"forward","asset":"natsOk"}},"acknowledge":{"targets":["broker-browser"],"duration":"@acknowledge"},"narrate":"Browser is NATS authenticated, with both its role-mapped grants and its UMA-granted subject."}],"lanes":[{"name":"setup","subject":"the stack coming up","entry":{"start":true},"phases":[{"name":"provisioning","timebox":"timed","exit":"init-container-completed"},{"name":"docking","timebox":"event-bounded","exit":"all-services-ready"}]},{"name":"logging-client","subject":"the logging client's connection to the broker","entry":{"datum":"all-services-ready"},"phases":[{"name":"connect","timebox":"event-bounded","exit":"logging-client-authenticated"},{"name":"steady","timebox":"open-ended"}]},{"name":"auth-callout","subject":"auth-callout's connection to the broker","entry":{"datum":"all-services-ready"},"phases":[{"name":"connect","timebox":"event-bounded","exit":"auth-callout-authenticated"}]},{"name":"user-session","subject":"the browser's session","entry":{"datum":"all-services-ready"},"phases":[{"name":"request-login-form","timebox":"user-paced","arms":["browser"],"exit":"login-page-served"},{"name":"sign-in","timebox":"user-paced","arms":["browser"],"exit":"oidc-authenticated"},{"name":"initiate-session","timebox":"user-paced","arms":["browser"],"exit":"zero-permission-jwt-held"},{"name":"subscribe","timebox":"user-paced","arms":["browser"],"exit":"browser-authenticated"},{"name":"interactive","timebox":"open-ended","arms":["browser"]}]}],"sequences":[{"name":"provisioning-narration","lane":"setup","phase":"provisioning","fidelity":"faithful","source":"init/init-jwt-users.sh: operator and tenant account, signing keys, user credentials","rules":[{"on":{"start":true},"do":[{"narrate":"Init container creates an Operator and at least 1 Tenant Account JWT"},{"narrate":"These JWTs are written to a shared volume used by the broker","after":2000},{"narrate":"And the AUTH Account's signing key is written to a shared volume used by Auth-Callout along with json realm-to-nats mapping.","after":2000},{"narrate":"Its public key goes into the AUTH Account's JWT, in a shared volume the broker reads to verify what the signing key signs.","after":2000},{"narrate":"And a role-scoped AUTH signing key, able to mint only zero-permission users, is written to a shared volume used by the dpop-zero-permission-user-signing-service.","after":2000},{"narrate":"A User JWT signed by the Account's Signing Key and written to a shared volume used by the logging-client","after":2000}]}]},{"name":"volume-docking","lane":"setup","phase":"docking","fidelity":"metaphor","explains":"a shared volume as the dependency between an init container's output and the service that consumes it; nothing really moves","rules":[{"on":{"datum":"init-container-completed"},"do":[{"dock":["opjwt","scoped-signing","user-creds","auth-signing-key","auth-signing-pub-key"],"duration":"@dock","name":"dock-volumes"}]}]},{"name":"ready-follow-ups","lane":"setup","phase":"docking","fidelity":"adapted","adaptation":"the glow on every service box stands for every service passing its healthcheck; spa-server has no volume yet glows too (FINDING F5: the script glows them together after ALL volumes dock, not one per volume)","source":"compose.yaml: healthchecks and depends_on condition service_healthy","rules":[{"on":{"datum":"all-services-ready"},"do":[{"acknowledge":{"targets":["keycloak"],"duration":"@acknowledge"}}]},{"on":{"datum":"all-services-ready"},"do":[{"hide":["init-containers"],"after":1300,"duration":"@initFade"}]}]},{"name":"logging-client-connect","lane":"logging-client","phase":"connect","fidelity":"faithful","source":"NATS INFO / CONNECT / +OK handshake (client connects with verbose: true)","rules":[{"on":{"datum":"all-services-ready"},"do":[{"reveal":["broker-logging"]},{"narrate":"Broker sends a NATS INFO request to the logging client"},{"move":{"asset":"natsInfoRequest","channel":"broker-logging","direction":"forward","duration":"@handshakeLeg"}}]},{"on":{"arrival":{"channel":"broker-logging","direction":"forward","asset":"natsInfoRequest"}},"do":[{"narrate":"Logging client responds with a signed NATS CONNECT request"},{"move":{"asset":"natsConnectRequest","channel":"broker-logging","direction":"return","duration":"@handshakeLeg"}}]},{"on":{"arrival":{"channel":"broker-logging","direction":"return","asset":"natsConnectRequest"}},"do":[{"narrate":"Broker sends OK to the logging client"},{"move":{"asset":"natsOk","channel":"broker-logging","direction":"forward","duration":"@handshakeLeg"}}]}]},{"name":"logging-client-traffic","lane":"logging-client","phase":"steady","fidelity":"adapted","adaptation":"the 3-second cadence is chosen for legibility, not the application's real publish rate","source":"logging client publishing over its NATS connection","rules":[{"on":{"datum":"logging-client-authenticated"},"do":[{"repeat":{"every":"@traffic","do":[{"move":{"asset":"payload","channel":"broker-logging","direction":"return"}}]}}]},{"on":{"arrival":{"channel":"broker-logging","direction":"return","asset":"payload"}},"when":{"datum":"browser-authenticated"},"do":[{"move":{"asset":"payload","channel":"broker-browser","direction":"forward"}}]}]},{"name":"auth-callout-connect","lane":"auth-callout","phase":"connect","fidelity":"faithful","source":"oidc-auth-callout repo, cmd/oidc-auth-callout/main.go: the service connects to NATS with its own credentials","rules":[{"on":{"datum":"all-services-ready"},"do":[{"reveal":["broker-auth-callout"]},{"narrate":"Broker sends a NATS INFO request to auth-callout"},{"move":{"asset":"natsInfoRequest","channel":"broker-auth-callout","direction":"forward","duration":"@handshakeLeg"}}]},{"on":{"arrival":{"channel":"broker-auth-callout","direction":"forward","asset":"natsInfoRequest"}},"do":[{"narrate":"auth-callout responds with a signed NATS CONNECT request"},{"move":{"asset":"natsConnectRequest","channel":"broker-auth-callout","direction":"return","duration":"@handshakeLeg"}}]},{"on":{"arrival":{"channel":"broker-auth-callout","direction":"return","asset":"natsConnectRequest"}},"do":[{"narrate":"Broker sends OK to auth-callout"},{"move":{"asset":"natsOk","channel":"broker-auth-callout","direction":"forward","duration":"@handshakeLeg"}}]}]},{"name":"bff-login-form","lane":"user-session","phase":"request-login-form","fidelity":"faithful","source":"spa-server/server.js: /auth/login; spa-server/public/gateways/callout-pop-zero-permission-gateway.js","rules":[{"on":{"gesture":"browser"},"do":[{"hint":{"node":"browser","text":""}},{"narrate":"Browser navigates to spa-server /auth/login"},{"reveal":["spa-browser"]},{"move":{"asset":"anonymousRequest","channel":"spa-browser","direction":"return"}}]},{"on":{"arrival":{"channel":"spa-browser","direction":"return","asset":"anonymousRequest"}},"do":[{"narrate":"spa-server generates the PKCE verifier and state, keeps them in memory with an httpOnly binding cookie, and redirects the browser to Keycloak"},{"move":{"asset":"redirect","channel":"spa-browser","direction":"forward"}}]},{"on":{"arrival":{"channel":"spa-browser","direction":"forward","asset":"redirect"}},"do":[{"narrate":"Browser requests sign-in form"},{"reveal":["browser-keycloak"]},{"move":{"asset":"anonymousRequest","channel":"browser-keycloak","direction":"forward"}}]},{"on":{"arrival":{"channel":"browser-keycloak","direction":"forward","asset":"anonymousRequest"}},"do":[{"narrate":"Keycloak serves its login page to the browser"},{"move":{"asset":"pageServe","channel":"browser-keycloak","direction":"return"}}]},{"on":{"datum":"login-page-served"},"do":[{"hint":{"node":"browser","text":"Click to submit login form"}}]}]},{"name":"bff-sign-in","lane":"user-session","phase":"sign-in","fidelity":"faithful","source":"spa-server/public/gateways/callout-pop-zero-permission-gateway.js (mirrors callout-gateway.js's ch2/ch4/ch6 pattern); spa-server/server.js: /auth/callback","rules":[{"on":{"gesture":"browser"},"do":[{"hint":{"node":"browser","text":""}},{"narrate":"Browser submits sign-in form"},{"move":{"asset":"signInRequest","channel":"browser-keycloak","direction":"forward"}}]},{"on":{"arrival":{"channel":"browser-keycloak","direction":"forward","asset":"signInRequest"}},"do":[{"narrate":"Keycloak authenticates the user and redirects the browser back to spa-server with an authorization code"},{"move":{"asset":"redirect","channel":"browser-keycloak","direction":"return"}}]},{"on":{"arrival":{"channel":"browser-keycloak","direction":"return","asset":"redirect"}},"do":[{"narrate":"Browser follows the redirect and sends the authorization code and state to spa-server (/auth/callback)"},{"move":{"asset":"tokenExchange","channel":"spa-browser","direction":"return"}}]},{"on":{"arrival":{"channel":"spa-browser","direction":"return","asset":"tokenExchange"}},"do":[{"reveal":["spa-keycloak"]},{"narrate":"spa-server checks the state and binding cookie, then exchanges the code (with its stored PKCE verifier) for tokens at Keycloak"},{"move":{"asset":"tokenExchange","channel":"spa-keycloak","direction":"forward"}}]},{"on":{"arrival":{"channel":"spa-keycloak","direction":"forward","asset":"tokenExchange"}},"do":[{"narrate":"Keycloak responds with ID, Access and Refresh Token JWTs"},{"move":{"asset":"tokenResponse","channel":"spa-keycloak","direction":"return"}}]},{"on":{"arrival":{"channel":"spa-keycloak","direction":"return","asset":"tokenResponse"}},"do":[{"narrate":"spa-server stores the tokens in an httpOnly session cookie and redirects the browser back to the app"},{"move":{"asset":"appRedirect","channel":"spa-browser","direction":"forward"}}]},{"on":{"datum":"oidc-authenticated"},"do":[{"hint":{"node":"browser","text":"Initiate Session"}}]}]},{"name":"key-bound-jwt-issuance","lane":"user-session","phase":"initiate-session","fidelity":"adapted","adaptation":"folds the UMA Protection API round trip (normally a later, denial-triggered re-mint) into this one identity-mint call; ensureResource (a resource lookup, and a create only the first time a subject is ever asked for) is folded into the same visible round trip as mintTicket, since both are PAT-authenticated Protection API calls and ensureResource's own two-call shape (GET then, only if not found, POST) is an idempotency detail, not a milestone a viewer needs to see","source":"spa-server/server.js: /api/secure/zero-permission-user-identity; dpop-zero-permission-user-signing-service/main.go: handleIdentity; oidc-auth-callout/umaticket/client.go: RequestingPartyToken, pat, ensureResource, mintTicket, exchangeTicket","rules":[{"on":{"gesture":"browser"},"do":[{"hint":{"node":"browser","text":""}},{"narrate":"Browser initiates the session: generates a non-extractable Ed25519 key pair and sends only the public key to spa-server"},{"move":{"asset":"publicKey","channel":"spa-browser","direction":"return"}}]},{"on":{"arrival":{"channel":"spa-browser","direction":"return","asset":"publicKey"}},"do":[{"narrate":"spa-server relays the public key and the access token to the dpop-zero-permission-user-signing-service"},{"reveal":["spa-signing"]},{"move":{"asset":"authenticatedRequest","channel":"spa-signing","direction":"forward"}}]},{"on":{"arrival":{"channel":"spa-signing","direction":"forward","asset":"authenticatedRequest"}},"do":[{"narrate":"dpop-zero-permission-user-signing-service re-verifies the access token against Keycloak's public signing keys, then requests a Protection API token (PAT) for its own service account, eventbusdpop, authenticated with its client ID and secret, to seek a UMA permission for the requested subject"},{"reveal":["signing-keycloak"]},{"move":{"asset":"protectionClientCredentials","channel":"signing-keycloak","direction":"forward"}}]},{"on":{"arrival":{"channel":"signing-keycloak","direction":"forward","asset":"protectionClientCredentials"}},"do":[{"narrate":"Keycloak grants the PAT"},{"move":{"asset":"protectionAccessToken","channel":"signing-keycloak","direction":"return"}}]},{"on":{"arrival":{"channel":"signing-keycloak","direction":"return","asset":"protectionAccessToken"}},"do":[{"narrate":"Authenticated with the PAT, the signing service registers the subject's Keycloak resource (if this is the first time it's been asked for) and mints a permission ticket covering it"},{"move":{"asset":"authenticatedRequest","channel":"signing-keycloak","direction":"forward"}}]},{"on":{"arrival":{"channel":"signing-keycloak","direction":"forward","asset":"authenticatedRequest"}},"do":[{"narrate":"Keycloak mints the permission ticket"},{"move":{"asset":"permissionTicket","channel":"signing-keycloak","direction":"return"}}]},{"on":{"arrival":{"channel":"signing-keycloak","direction":"return","asset":"permissionTicket"}},"do":[{"narrate":"Authenticated as the browser's own user (its OIDC access token as the bearer, not the PAT), the signing service exchanges the ticket for a Requesting Party Token (RPT)"},{"move":{"assets":["authenticatedRequest","permissionTicket"],"channel":"signing-keycloak","direction":"forward","box":true}}]},{"on":{"arrival":{"channel":"signing-keycloak","direction":"forward","assets":["authenticatedRequest","permissionTicket"]}},"do":[{"narrate":"Keycloak's policy evaluation grants (or denies) the subject and returns the RPT"},{"move":{"asset":"requestingPartyToken","channel":"signing-keycloak","direction":"return"}}]},{"on":{"arrival":{"channel":"signing-keycloak","direction":"return","asset":"requestingPartyToken"}},"do":[{"narrate":"The signing service seals the RPT as a uma-rpt tag, encrypts the access token with auth-callout's curve key so only auth-callout can read it, then signs a zero-permission NATS user JWT naming the public key and carrying both claims, expiring when the access token does, with its role-scoped signing key"},{"move":{"asset":"zpJwtWithRpt","channel":"spa-signing","direction":"return"}}]},{"on":{"arrival":{"channel":"spa-signing","direction":"return","asset":"zpJwtWithRpt"}},"do":[{"narrate":"spa-server relays the zero-permission JWT, with the encrypted access token and the UMA RPT inside, to the browser"},{"move":{"asset":"zpJwtWithRpt","channel":"spa-browser","direction":"forward"}}]},{"on":{"datum":"zero-permission-jwt-held"},"do":[{"hint":{"node":"browser","text":"Click to Subscribe"}}]}]},{"name":"authorization-delegation","lane":"user-session","phase":"subscribe","fidelity":"adapted","adaptation":"the authorization response reuses the natsConnectRequest asset (open padlock with key) as a stand-in for the signed authorization response; the RPT-to-permissions step (umamapper.Mapper.Subjects) is auth-callout's own local verification and claim extraction, not a network call to Keycloak, so it is shown as a glow on auth-callout rather than a channel crawler — nothing travels the wire for it","source":"oidc-auth-callout repo, calloutresponder/calloutresponder.go: Respond ($SYS.REQ.USER.AUTH); umamapper/mapper.go (Mapper.Subjects, inside the role mapper's Union)","rules":[{"on":{"gesture":"browser"},"do":[{"hint":{"node":"browser","text":""}},{"reveal":["broker-browser"]},{"narrate":"Broker sends a NATS INFO request to the browser"},{"move":{"asset":"natsInfoRequest","channel":"broker-browser","direction":"forward"}}]},{"on":{"arrival":{"channel":"broker-browser","direction":"forward","asset":"natsInfoRequest"}},"do":[{"narrate":"Browser signs the broker's nonce with its own private key and responds with a CONNECT request carrying the zero-permission NATS user JWT, which contains the OIDC access token and a UMA RPT, both sealed in at mint time"},{"move":{"asset":"zpJwtWithRpt","channel":"broker-browser","direction":"return"}}]},{"on":{"arrival":{"channel":"broker-browser","direction":"return","asset":"zpJwtWithRpt"}},"when":{"datum":"auth-callout-authenticated"},"do":[{"narrate":"Broker delegates the decision to auth-callout, forwarding the ZP User JWT"},{"move":{"asset":"zpJwtWithRpt","channel":"broker-auth-callout","direction":"forward"}}]},{"on":{"arrival":{"channel":"broker-auth-callout","direction":"forward","asset":"zpJwtWithRpt"}},"do":[{"narrate":"auth-callout decrypts the access token with its curve private key, re-verifies it against Keycloak's public signing keys, and maps realm and roles to permissions"},{"narrate":"It also opens the uma-rpt tag and verifies the RPT the same way — Keycloak's own, already-evaluated grant — mapping its resource and scope to the extra NATS subject"},{"acknowledge":{"targets":["auth-callout"],"duration":"@acknowledge"}},{"narrate":"auth-callout mints and returns a NATS user JWT to the broker, which retains it, connection-scoped"},{"move":{"asset":"natsConnectRequest","channel":"broker-auth-callout","direction":"return"}}]},{"on":{"arrival":{"channel":"broker-auth-callout","direction":"return","asset":"natsConnectRequest"}},"do":[{"narrate":"Broker accepts the authorization response and sends OK to the browser"},{"move":{"asset":"natsOk","channel":"broker-browser","direction":"forward"}}]},{"on":{"datum":"browser-authenticated"},"do":[{"hint":{"node":"browser","text":"Click to Send"}}]}]},{"name":"browser-publish","lane":"user-session","phase":"interactive","fidelity":"faithful","source":"core NATS publish, delivered only to connected subscribers","rules":[{"on":{"gesture":"browser"},"do":[{"move":{"asset":"payload","channel":"broker-browser","direction":"return"}}]},{"on":{"arrival":{"channel":"broker-browser","direction":"return","asset":"payload"}},"do":[{"move":{"asset":"payload","channel":"broker-logging","direction":"forward"}}]}]}],"overlays":[{"channel":"broker-browser","lanes":["user-session","logging-client"],"precedence":"unresolved","conflicts":[["payload (logging-client)","natsInfoRequest (user-session)"],["payload (logging-client)","zpJwtWithRpt (user-session)"],["payload (logging-client)","natsOk (user-session)"]]},{"channel":"broker-logging","lanes":["logging-client","user-session"],"precedence":"unresolved","conflicts":[["natsInfoRequest (logging-client)","payload (user-session)"],["natsConnectRequest (logging-client)","payload (user-session)"],["natsOk (logging-client)","payload (user-session)"]]},{"channel":"broker-auth-callout","lanes":["auth-callout","user-session"],"precedence":"unresolved","conflicts":[["natsInfoRequest (auth-callout)","zpJwtWithRpt (user-session)"],["natsConnectRequest (auth-callout)","zpJwtWithRpt (user-session)"],["natsOk (auth-callout)","zpJwtWithRpt (user-session)"],["natsInfoRequest (auth-callout)","natsConnectRequest (user-session)"],["natsOk (auth-callout)","natsConnectRequest (user-session)"]]}],"validatorExceptions":[{"check":"overlay","channel":"broker-browser","reason":"temporallySeparated"},{"check":"overlay","channel":"broker-logging","reason":"temporallySeparated"},{"check":"overlay","channel":"broker-auth-callout","reason":"temporallySeparated"}]};
+
+createInterpreter(descriptor, { anime, ...shared }).start();
+</script>

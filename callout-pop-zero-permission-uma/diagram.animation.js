@@ -501,7 +501,7 @@ export default {
       // Adapted: the authorization response reuses the natsConnectRequest asset.
       name: 'authorization-delegation', lane: 'user-session', phase: 'subscribe',
       fidelity: 'adapted',
-      adaptation: 'the authorization response reuses the natsConnectRequest asset (open padlock with key) as a stand-in for the signed authorization response',
+      adaptation: 'the authorization response reuses the natsConnectRequest asset (open padlock with key) as a stand-in for the signed authorization response; the RPT-to-permissions step (umamapper.Mapper.Subjects) is auth-callout\'s own local verification and claim extraction, not a network call to Keycloak, so it is shown as a glow on auth-callout rather than a channel crawler — nothing travels the wire for it',
       source: 'oidc-auth-callout repo, calloutresponder/calloutresponder.go: Respond ($SYS.REQ.USER.AUTH); umamapper/mapper.go (Mapper.Subjects, inside the role mapper\'s Union)',
       rules: [
         { on: { gesture: 'browser' }, do: [
@@ -527,7 +527,10 @@ export default {
             { move: { asset: 'zpJwtWithRpt', channel: 'broker-auth-callout', direction: 'forward' } },
           ] },
         { on: { arrival: { channel: 'broker-auth-callout', direction: 'forward', asset: 'zpJwtWithRpt' } }, do: [
-          { narrate: "auth-callout decrypts the access token with its curve private key, re-verifies it against Keycloak's public signing keys, maps realm and roles to permissions, opens the uma-rpt tag and maps its granted resource and scope to the extra NATS subject, then mints and returns a NATS user JWT to the broker, which retains it, connection-scoped" },
+          { narrate: "auth-callout decrypts the access token with its curve private key, re-verifies it against Keycloak's public signing keys, and maps realm and roles to permissions" },
+          { narrate: "It also opens the uma-rpt tag and verifies the RPT the same way — Keycloak's own, already-evaluated grant — mapping its resource and scope to the extra NATS subject" },
+          { acknowledge: { targets: ['auth-callout'], duration: '@acknowledge' } },
+          { narrate: 'auth-callout mints and returns a NATS user JWT to the broker, which retains it, connection-scoped' },
           { move: { asset: 'natsConnectRequest', channel: 'broker-auth-callout', direction: 'return' } },
         ] },
         { on: { arrival: { channel: 'broker-auth-callout', direction: 'return', asset: 'natsConnectRequest' } }, do: [

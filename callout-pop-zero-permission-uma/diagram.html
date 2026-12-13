@@ -1,11 +1,11 @@
 <!-- Diagram for the UMA lab, "Auth-Callout: BFF-Initiated SPA Login, PoP Zero Permission (UMA)".
-     Copied verbatim from lab 5's drawing (nats-nkey-demo-priv's callout-pop-zero-permission-gateway.html,
-     via nats-animation-spa-pop-auth-callout) with every element id's "-callout-pop-zero-permission" suffix
-     renamed to "-callout-pop-zero-permission-uma". Nothing else has changed yet: this is the starting point
-     for the UMA-specific additions (the permission ticket, the exchange for an RPT, the sealed RPT tag), not
-     a finished diagram. The structure is the markup contract: renderers/anime-svg/markup-contract.md. -->
+     Started as a verbatim copy of lab 5's drawing (nats-nkey-demo-priv's
+     callout-pop-zero-permission-gateway.html, via nats-animation-spa-pop-auth-callout), then extended with
+     the UMA-specific flow: the signing-service<->Keycloak line (ch9) and the brown Protection-API/ticket/RPT
+     crawlers it carries (see diagram.animation.js). The structure is the markup contract:
+     renderers/anime-svg/markup-contract.md. -->
 <div class="diagram" id="diagram-callout-pop-zero-permission-uma">
-  <svg viewBox="0 0 980 450" role="img" aria-label="Diagram copied from lab 5 (Auth-Callout: BFF-Initiated SPA Login, PoP Zero Permission), to be customized for UMA permission tickets.">
+  <svg viewBox="0 0 980 450" role="img" aria-label="Diagram of the BFF-Initiated SPA Login, PoP Zero Permission (UMA) lab: Keycloak, the zero-permission signing service, auth-callout, spa-server and the NATS broker, including the signing service's own Protection API round trip to Keycloak for the permission ticket and Requesting Party Token.">
     <!-- Coordinates here are all shifted +70 in y versus a naive layout,
          and the viewBox is zero-based rather than "0 -70 920 450" —
          anime.js v3's path() helper (see showLine/sendBead in
